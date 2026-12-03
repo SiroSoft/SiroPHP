@@ -102,6 +102,46 @@ if (is_string($requestUri) && str_starts_with($requestUri, '/storage/')) {
 }
 
 // ──────────────────────────────────────────────
-// 3. All other requests → normal application bootstrap
+// 3. Serve static files that exist in public/
+//
+// php -S invokes this router for EVERY request, including ones for real
+// files. Returning false hands the request back to the built-in server,
+// which serves the file directly with the correct MIME type. Without
+// this, every request falls through to index.php and static assets
+// (docs.html, openapi.json, docs/index.html) 404 — including the three
+// URLs `make:openapi --with-swagger` prints.
+//
+// Guards:
+// - Only GET/HEAD: writes still go through the app.
+// - realpath() + prefix check confines the file to public/ (no traversal).
+// - *.php is never served as a static file: PHP source must not leak and
+//   /index.php keeps booting the app via the fall-through below.
+// - Directory requests (e.g. /docs) serve the directory's index.html,
+//   the same as php -S does without a router script — except the root
+//   path `/`, which keeps booting the app (it is the API entry point,
+//   not the static Dev Dashboard in public/index.html).
+// ──────────────────────────────────────────────
+$requestMethod = is_string($_SERVER['REQUEST_METHOD'] ?? null) ? $_SERVER['REQUEST_METHOD'] : 'GET';
+if (in_array($requestMethod, ['GET', 'HEAD'], true) && is_string($requestUri) && str_starts_with($requestUri, '/')) {
+    $decodedPath = urldecode($requestUri);
+    $publicDir = realpath(__DIR__);
+    $candidate = realpath(__DIR__ . $decodedPath);
+    if ($publicDir !== false && $candidate !== false
+        && str_starts_with($candidate, $publicDir . DIRECTORY_SEPARATOR)
+        && is_file($candidate)
+        && strtolower(pathinfo($candidate, PATHINFO_EXTENSION)) !== 'php'
+    ) {
+        return false;
+    }
+    if ($publicDir !== false && $decodedPath !== '/' && $candidate !== false
+        && str_starts_with($candidate, $publicDir . DIRECTORY_SEPARATOR)
+        && is_dir($candidate) && is_file($candidate . DIRECTORY_SEPARATOR . 'index.html')
+    ) {
+        return false;
+    }
+}
+
+// ──────────────────────────────────────────────
+// 4. All other requests → normal application bootstrap
 // ──────────────────────────────────────────────
 require __DIR__ . '/index.php';
