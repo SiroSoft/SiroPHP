@@ -126,14 +126,16 @@ if (in_array($requestMethod, ['GET', 'HEAD'], true) && is_string($requestUri) &&
     $decodedPath = urldecode($requestUri);
     $publicDir = realpath(__DIR__);
     $candidate = realpath(__DIR__ . $decodedPath);
-    if ($publicDir !== false && $candidate !== false
+    if (
+        $publicDir !== false && $candidate !== false
         && str_starts_with($candidate, $publicDir . DIRECTORY_SEPARATOR)
         && is_file($candidate)
         && strtolower(pathinfo($candidate, PATHINFO_EXTENSION)) !== 'php'
     ) {
         return false;
     }
-    if ($publicDir !== false && $decodedPath !== '/' && $candidate !== false
+    if (
+        $publicDir !== false && $decodedPath !== '/' && $candidate !== false
         && str_starts_with($candidate, $publicDir . DIRECTORY_SEPARATOR)
         && is_dir($candidate) && is_file($candidate . DIRECTORY_SEPARATOR . 'index.html')
     ) {
