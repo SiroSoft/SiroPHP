@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Tests\Feature;
 
+use App\Role;
 use App\Tests\TestCase;
+use Siro\Core\Database;
 
 final class TestHelperTest extends TestCase
 {
@@ -117,6 +119,12 @@ final class TestHelperTest extends TestCase
             'password_confirmation' => 'secret123',
         ])->assertCreated();
 
+        // Deterministic admin: the FIRST registered user in a (per-class) DB
+        // is an admin, but this test must not depend on running after another
+        // registration (see TestCase::registerUser()). Force the role, so the
+        // product create below is not a 403 in one order and a 422 in another.
+        Database::execute('UPDATE users SET role = ? WHERE email = ?', [Role::ADMIN, $email]);
+
         $login = $this->post('/api/auth/login', [
             'email' => $email,
             'password' => 'secret123',
@@ -138,6 +146,7 @@ final class TestHelperTest extends TestCase
         $created = $this->post('/api/products', [
             'name' => 'Helper Product',
             'price' => 29.99,
+            'stock' => 10,
         ], $authHeaders);
         $this->assertContains($created->status(), [201, 403]);
         if ($created->status() === 201) {

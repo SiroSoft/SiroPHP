@@ -75,12 +75,18 @@ Metrics::registerRoute($app->router);
 //
 // System (no auth):
 //   GET    /                           Welcome page
-//   GET    /health                     Health check (combined)
 //   GET    /health/live                Liveness probe
+//
+// System (requires JWT — auth middleware, see tests/feature/HealthTest.php):
+//   GET    /health                     Health check (combined)
 //   GET    /health/ready               Readiness probe (checks DB)
 //
+// NOTE: /health and /health/ready are NOT public. Unauthenticated callers
+// get 401 — use /health/live as the unauthenticated liveness probe.
+//
 // ---------------------------------------------------------------------------
-// System / Utility Routes (no auth)
+// System / Utility Routes (only /health/live is public; /health and
+// /health/ready require JWT)
 // ---------------------------------------------------------------------------
 $app->router->get('/favicon.ico', fn () => Response::noContent());
 $app->router->get('/robots.txt', fn () => Response::raw("User-agent: *\nDisallow: /", 'text/plain'));
