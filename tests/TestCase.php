@@ -333,10 +333,25 @@ abstract class TestCase extends BaseTestCase
             parse_str($pathParts[1], $queryParams);
         }
         $request = new Request($method, $cleanPath, $queryParams, $headers, $body, '127.0.0.1');
+        // Parity with the HTTP runtime (public/index.php): a PHP warning
+        // raised inside dispatch (e.g. Model's fillable-discard warning)
+        // becomes a 500 there. Without the same handler here, tests
+        // dispatched in-process would report the success status the real
+        // HTTP path never returns (false-green, P0-1).
+        set_error_handler(static function (int $severity, string $message, string $file, int $line): bool {
+            if (!(error_reporting() & $severity)) {
+                return false;
+            }
+            throw new \ErrorException($message, 0, $severity, $file, $line);
+        });
         try {
             return $app->router->dispatch($request);
         } catch (ValidationException $e) {
             return $e->toResponse();
+        } catch (\ErrorException $e) {
+            return Response::error('Internal Server Error', 500);
+        } finally {
+            restore_error_handler();
         }
     }
 

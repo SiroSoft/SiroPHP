@@ -45,5 +45,6 @@ final class Product extends Model
         'user_id',
         'cover_image',
         'short_description',
+        'is_featured',
     ];
 }
