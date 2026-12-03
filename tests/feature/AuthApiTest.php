@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Feature;
 
+use App\Role;
 use App\Tests\TestCase;
 
 final class AuthApiTest extends TestCase
@@ -69,8 +70,12 @@ final class AuthApiTest extends TestCase
 
     public function testUsersShowReturns403ForNonAdmin(): void
     {
-        $auth = $this->authenticate();
-        $resp = $this->get('/api/users/99999', $auth);
+        // Deterministic non-admin: authenticate() registers a user, and the
+        // FIRST registered user in a (per-class) DB is an admin, so this
+        // test is order-dependent if it uses authenticate() — it sees 404
+        // instead of 403 when it runs first (see TestCase::registerUser()).
+        $user = $this->registerUser('nonadmin-', Role::USER);
+        $resp = $this->get('/api/users/99999', $user['headers']);
         $this->assertEquals(403, $resp->status(), 'Non-admin user should get 403 for user detail');
     }
 

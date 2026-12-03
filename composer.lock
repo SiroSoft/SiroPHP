@@ -8,16 +8,16 @@
     "packages": [
         {
             "name": "sirosoft/core",
-            "version": "v1.5.0",
+            "version": "v1.6.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/SiroSoft/siro-core.git",
-                "reference": "85c4f4b0d424803adccd96ccfa6a495294e409f7"
+                "reference": "06e115d07261a28f8071b9868b30b8b44d84da5c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/SiroSoft/siro-core/zipball/85c4f4b0d424803adccd96ccfa6a495294e409f7",
-                "reference": "85c4f4b0d424803adccd96ccfa6a495294e409f7",
+                "url": "https://api.github.com/repos/SiroSoft/siro-core/zipball/06e115d07261a28f8071b9868b30b8b44d84da5c",
+                "reference": "06e115d07261a28f8071b9868b30b8b44d84da5c",
                 "shasum": ""
             },
             "require": {
@@ -74,8 +74,8 @@
                 "issues": "https://github.com/SiroSoft/siro-core/issues",
                 "source": "https://github.com/SiroSoft/siro-core"
             },
-            "time": "2026-11-27T00:42:11+00:00",
-            "published-time": "2026-11-27T02:54:17+00:00"
+            "time": "2026-12-01T03:05:06+00:00",
+            "published-time": "2026-12-01T05:04:48+00:00"
         }
     ],
     "packages-dev": [

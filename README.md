@@ -6,7 +6,7 @@
 
 <div align="center">
 
-[![PHP 8.2+](https://img.shields.io/badge/php-%3E%3D8.2-brightgreen.svg)](https://php.net)
+[![PHP 8.4.1+](https://img.shields.io/badge/php-%3E%3D8.4.1-brightgreen.svg)](https://php.net)
 [![Tests](https://img.shields.io/badge/tests-763%20tests-brightgreen)](tests/)
 [![MSI](https://img.shields.io/badge/MSI-83%25-brightgreen)](coverage/)
 [![PHPStan](https://img.shields.io/badge/PHPStan-Level%20Max-brightgreen)](https://phpstan.org)
@@ -14,7 +14,7 @@
 [![Packagist](https://img.shields.io/packagist/v/sirosoft/api)](https://packagist.org/packages/sirosoft/api)
 [![Coverage](https://img.shields.io/badge/coverage-80%25%20%2B-brightgreen)](coverage/)
 
-<p>Boot <strong>~0.5 ms</strong> · dispatch <strong>~361K ops/sec</strong> · <strong>1</strong> runtime dependency (sirosoft/core) · <strong>100</strong> CLI commands</p>
+<p>Boot <strong>~0.5 ms</strong> · dispatch <strong>~361K ops/sec</strong> · <strong>1</strong> runtime dependency (sirosoft/core) · <strong>105</strong> CLI commands</p>
 
 </div>
 
@@ -161,18 +161,18 @@ my-api/
 | Gate | Result | | Metric | |
 |------|--------|--|--------|---|
 | Core unit/integration | **21,795 — 0 failures** (core v1.5.0) | | Cold boot (Linux) | **~0.5 ms** (benchmark.php) |
-| App tests | **763 — 0 failures** in default and defects-first order (core v1.5.0 fixed the pre-existing `testRouteRules` failure; v1.2.0 fixed the order-dependent RBAC test-isolation defect) | | Cold boot (Win) | **~2.4 ms** (measured) |
+| App tests | **763 — 0 failures** in default and defects-first order (core v1.6.2, verified 2026-12-03; v1.2.0 fixed the order-dependent RBAC test-isolation defect, and the two remaining order-dependent feature tests were fixed to use deterministic roles) | | Cold boot (Win) | **~2.4 ms** (measured) |
 | Fuzz tests | **17,981 — 0 failures** | | Route dispatch | **~361K ops/sec** |
 | DAST security | **157 — 0 failures** | | Memory baseline | **~4 MB** |
 | PHPStan | **Level Max — 0 errors** | | Full-stack | **~404K ops/sec** |
 | Composer audit | **0 vulnerabilities** | | | |
-| Mutation testing | **MSI 83%** | | Line coverage | **80%+** |
+| Mutation testing | **MSI 83%** (measured 2026-11-27 vs core v1.5.0; not re-measured vs v1.6.2) | | Line coverage | **80%+** (measured 2026-11-27 vs core v1.5.0; not re-measured vs v1.6.2) |
 
 ---
 
 ## Built-in features
 
-One runtime package (sirosoft/core). JWT auth, ORM, migrations, queue, mail, cache, validation, rate limiting, CSP, CORS, CSRF, OpenAPI, Prometheus metrics, CLI (100 commands). [Full list →](https://sirophp.com/features)
+One runtime package (sirosoft/core). JWT auth, ORM, migrations, queue, mail, cache, validation, rate limiting, CSP, CORS, CSRF, OpenAPI, Prometheus metrics, CLI (105 commands). [Full list →](https://sirophp.com/features)
 
 ---
 
@@ -201,7 +201,7 @@ Siro focuses on **operating APIs in production**.
 
 ## Requirements
 
-PHP 8.2+ with `ext-pdo`, `ext-json`, `ext-mbstring`.
+PHP 8.4.1+ with `ext-pdo`, `ext-json`, `ext-mbstring`.
 
 ---
 
