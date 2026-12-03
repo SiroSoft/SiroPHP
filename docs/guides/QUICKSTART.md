@@ -118,6 +118,10 @@ php siro migrate
 - `POST /api/auth/logout` - Logout
 - `GET /api/auth/me` - Get current user profile
 
+> If auth is already installed (a `siro new` project ships it),
+> `make:auth` prints `Auth already exists, skipped.` and exits 0 —
+> it never prompts and never overwrites anything.
+
 ### Step 3: Create Your First Resource (1 minute)
 
 ```bash
@@ -132,6 +136,25 @@ php siro migrate
 - ✅ `app/Resources/ProductResource.php` - Resource transformer
 - ✅ Routes auto-injected in `routes/api.php`
 - ✅ `tests/Feature/ProductTest.php` - Integration tests
+- ✅ `phpunit.xml` - Generated when the project has none, so
+  `vendor/bin/phpunit --testsuite=Feature`, `php siro test` and
+  `composer test` work out of the box
+
+**Routes are protected by default.** Generated routes carry
+`['auth', 'throttle:60,1']` (plus `JsonMiddleware` on mutations) —
+the same middleware as the template's `products` resource — so every
+call needs a Bearer token (Step 4). The generated test logs in by
+itself before calling the API. Options:
+
+```bash
+php siro make:crud orders --with-rbac   # mutations need the admin role (auth:admin);
+                                        # reads stay open to any logged-in user.
+                                        # The users table has a `role` column and the
+                                        # first registered user is an admin; promote
+                                        # another with: UPDATE users SET role='admin' ...
+php siro make:crud orders --public      # fully public routes (no auth, no throttle);
+                                        # prints a warning — only for public data
+```
 
 ### Step 4: Test Your API (1 minute)
 

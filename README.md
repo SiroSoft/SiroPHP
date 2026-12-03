@@ -30,8 +30,14 @@ iwr https://sirophp.com/downloads/install.ps1 -UseBasicParsing | iex
 curl -sS https://sirophp.com/downloads/install.sh | bash
 
 cd my-api
-php siro key:generate && php siro make:auth && php siro migrate && php siro serve
+php siro make:auth && php siro migrate && php siro serve
 ```
+
+> The installer already generated your `JWT_SECRET`, so `key:generate`
+> is not part of this chain — re-running it outside production just
+> prints `JWT_SECRET already exists, skipped.` and exits 0. Likewise,
+> `make:auth` is a no-op when auth is already installed (the template
+> ships it): it prints `Auth already exists, skipped.` and exits 0.
 
 Your API is live — JWT auth, user CRUD, migrations ran. No config files. No Postman.
 
