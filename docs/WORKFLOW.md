@@ -161,7 +161,7 @@ php siro db:show users
 ---
 > **⚡ Killer Feature #1 — 1-command CRUD**
 > Laravel: `php artisan make:model -mcr Product` + manually write Controller, Service, Resource, Test
-> **Siro: `php siro make:crud products`** — 6 files, zero config, instantly working.
+> **Siro: `php siro make:crud widgets`** — 6 files, zero config, instantly working.
 ---
 
 ### 3a. Generate Auth (login, register)
@@ -186,7 +186,7 @@ GET  /api/auth/me             # Profile
 ### 3b. Generate CRUD (one command)
 
 ```bash
-php siro make:crud products
+php siro make:crud widgets
 php siro migrate
 ```
 
@@ -605,7 +605,7 @@ cd my-app
 php siro key:generate                          # 2. Secret
 php siro env:check                             # 3. Validate
 php siro make:auth                             # 4. Auth
-php siro make:crud Product                     # 5. CRUD
+php siro make:crud Widget                     # 5. CRUD
 php siro migrate                               # 6. Database
 php siro t POST /api/auth/login ... --as=user  # 7. Test
 php siro t GET /api/products --as=user         # 8. Verify

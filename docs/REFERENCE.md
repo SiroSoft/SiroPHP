@@ -254,7 +254,7 @@ MAIL_FROM_NAME="Siro API"
 MAIL_SSL_VERIFY=true
 
 # Rate Limiting
-THROTTLE_FALLBACK=fail_closed  # fail_closed or disabled
+THROTTLE_FALLBACK=file  # local dev without Redis; production with Redis: fail_closed
 
 # Logging
 LOG_LEVEL=debug

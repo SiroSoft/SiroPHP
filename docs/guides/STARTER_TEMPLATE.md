@@ -49,15 +49,26 @@ The default SQLite configuration is suitable for local development:
 php siro migrate
 php siro make:auth
 php siro migrate
-php siro make:crud products
+php siro make:crud widgets
 php siro migrate
 php siro serve
 ```
 
-In another terminal, verify the generated endpoint:
+> The template already ships a `products` resource with
+> auth-protected routes; `make:crud` refuses to shadow a resource
+> that already has routes, so generate your own resource (here:
+> `widgets`). Generated routes are protected by
+> `['auth', 'throttle:60,1']` by default — calls without a token
+> return 401. Use `--public` only for public data.
+
+In another terminal, register, log in, and verify the generated
+endpoint:
 
 ```bash
-php siro api:test GET /api/products
+php siro api:test POST /api/auth/register name="John Doe" email="john@example.com" password="secret123" password_confirmation="secret123"
+php siro api:test POST /api/auth/login email="john@example.com" password="secret123" --as=user
+php siro api:test POST /api/widgets name="Laptop" --as=user
+php siro api:test GET /api/widgets --as=user
 ```
 
 The generated CRUD includes the model, migration, controller, resource,
@@ -94,9 +105,9 @@ php siro env:check
 For a focused CRUD smoke test:
 
 ```bash
-php siro api:test GET /api/products
-php siro api:test POST /api/products name=Laptop price=999.99
-php siro api:test GET /api/products
+php siro api:test GET /api/widgets --as=user
+php siro api:test POST /api/widgets name=Laptop --as=user
+php siro api:test GET /api/widgets --as=user
 ```
 
 ## Ship with Docker

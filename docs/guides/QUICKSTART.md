@@ -124,18 +124,24 @@ php siro migrate
 
 ### Step 3: Create Your First Resource (1 minute)
 
+> The template already ships a `products` resource (model, controller
+> and auth-protected routes) — you do not need to generate it, and
+> `make:crud` refuses to shadow a resource that already has routes.
+> Generate a resource of your own instead:
+
 ```bash
-php siro make:crud products
+php siro make:crud widgets
 php siro migrate
 ```
 
 **Generated files:**
-- ✅ `app/Models/Product.php` - Model with fillable fields
-- ✅ `database/migrations/*_create_products_table.php` - Migration
-- ✅ `app/Controllers/ProductController.php` - Full CRUD controller
-- ✅ `app/Resources/ProductResource.php` - Resource transformer
+- ✅ `app/Models/Widget.php` - Model with fillable fields
+- ✅ `database/migrations/*_create_widgets_table.php` - Migration
+- ✅ `app/Controllers/WidgetController.php` - Full CRUD controller
+- ✅ `app/Resources/WidgetResource.php` - Resource transformer
 - ✅ Routes auto-injected in `routes/api.php`
-- ✅ `tests/Feature/ProductTest.php` - Integration tests
+- ✅ `tests/feature/WidgetsTest.php` - Integration tests (run them with
+  `vendor/bin/phpunit --testsuite=Feature --filter=WidgetsTest`)
 - ✅ `phpunit.xml` - Generated when the project has none, so
   `vendor/bin/phpunit --testsuite=Feature`, `php siro test` and
   `composer test` work out of the box
@@ -147,12 +153,12 @@ call needs a Bearer token (Step 4). The generated test logs in by
 itself before calling the API. Options:
 
 ```bash
-php siro make:crud orders --with-rbac   # mutations need the admin role (auth:admin);
+php siro make:crud gadgets --with-rbac  # mutations need the admin role (auth:admin);
                                         # reads stay open to any logged-in user.
                                         # The users table has a `role` column and the
                                         # first registered user is an admin; promote
                                         # another with: UPDATE users SET role='admin' ...
-php siro make:crud orders --public      # fully public routes (no auth, no throttle);
+php siro make:crud gadgets --public     # fully public routes (no auth, no throttle);
                                         # prints a warning — only for public data
 ```
 
@@ -172,14 +178,13 @@ php siro api:test POST /api/auth/login \
   password="secret123" \
   --as=user
 
-# Create a product (auto uses saved token)
-php siro api:test POST /api/products \
+# Create a widget (auto uses saved token)
+php siro api:test POST /api/widgets \
   name="Laptop" \
-  price="999.99" \
   --as=user
 
-# List products
-php siro api:test GET /api/products --as=user
+# List widgets
+php siro api:test GET /api/widgets --as=user
 ```
 
 ### Step 5: Generate API Documentation (1 minute)
@@ -192,7 +197,7 @@ Visit Swagger UI: http://localhost:8080/docs.html
 
 **Done!** You now have a production-ready API with:
 - ✅ JWT authentication
-- ✅ Full CRUD for products
+- ✅ Full CRUD for your widgets resource (plus the shipped `products` resource)
 - ✅ API documentation
 - ✅ Tests
 - ✅ Validation

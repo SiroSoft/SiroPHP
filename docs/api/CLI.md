@@ -99,8 +99,8 @@ Scaffold code instantly. No boilerplate.
 | `make:apikey <name>` | Generate API key with scopes |
 
 ```bash
-php siro make:crud products              # 6 files, instantly working
-php siro make:crud orders --seed         # CRUD + database seeder
+php siro make:crud widgets              # 6 files, instantly working
+php siro make:crud gadgets --seed         # CRUD + database seeder
 php siro make:auth                        # Full auth scaffolding
 php siro make:openapi --with-swagger      # OpenAPI + Swagger UI
 php siro make:postman                     # Postman collection
@@ -330,8 +330,8 @@ php siro env:check
 
 # ── 2. Develop ─────────────────────────────────────
 php siro make:auth
-php siro make:crud Product
-php siro make:crud Order
+php siro make:crud Widget
+php siro make:crud Gadget
 php siro migrate
 
 # ── 3. Test ─────────────────────────────────────────
