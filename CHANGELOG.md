@@ -1,5 +1,18 @@
 # Changelog — SiroPHP Skeleton
 
+## Unreleased
+
+### Fixed
+- DX dogfood (core 1.6.3): `public/router.php` now parses `.env` exactly like `Env::load()` — inline comments are stripped (outside quotes), quoted values keep their content, and real server env wins. Previously the raw value including the comment was `putenv()`'d and, because real env wins, `php siro serve` returned 500 on every DB-touching route for apps created from `.env.example` while the CLI worked fine. Covered by `tests/feature/RouterEnvParseTest.php` (real `php -S`).
+- `.env.example` now ships `THROTTLE_FALLBACK=file` for local development: with `APP_ENV=local`, `CACHE_DRIVER=file` and no Redis, the previous `fail_closed` made every throttled route (register, login, generated CRUD) return 503 in a fresh app. Production keeps `fail_closed` (see `docs/examples/.env.production.example`); `routes/api.php` still forces it outside local/testing when an unsafe value is configured.
+- QUICKSTART / STARTER_TEMPLATE / README no longer tell new users to `make:crud products` (or `Product`): the template ships `products` with auth-protected routes and the generator now refuses to shadow an existing resource. The tutorials generate `widgets` instead, document the default `['auth', 'throttle:60,1']` protection and the generated test location (`tests/feature/`), and the starter smoke test registers/logs in before calling the protected endpoint.
+
+- `phpunit.xml` no longer configures coverage reports: bare `vendor/bin/phpunit` (the command `make:crud` prints) exited 1 with "No code coverage driver available" even when all tests passed. Coverage runs pass flags explicitly (`composer test:coverage`, CI). `TestCase::authenticate()` now declares `@return array<string, string>` (baseline entry removed) so generated tests type-check against it.
+
+- `UploadE2eTest` now migrates its own throwaway SQLite DB and passes explicit env to the `php -S` subprocess: it used to inherit whatever DB/throttle config the checkout had, so register 500'd (`no such table: users`) on a fresh clone and 503'd (throttle fail-closed) in a tutorial app.
+
+> Note: this skeleton still pins `sirosoft/core` `^1.5.0` (lock: see `composer.lock`). The DX fixes above pair with the core fixes for siro-core #135/#136; a new skeleton release (with an updated core lock) is needed to ship them to `create-project` users — not cut in this change.
+
 ## v1.2.0 (2026-11-27)
 
 Pin release: skeleton now runs on `sirosoft/core` **v1.5.0** (was v1.4.0).

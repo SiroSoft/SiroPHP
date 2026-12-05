@@ -99,7 +99,7 @@ php siro api:why POST /api/orders
 
 ```bash
 # 1. Build — CRUD in 2 seconds
-php siro make:crud Product
+php siro make:crud widgets   # products ships built-in; make:crud refuses to shadow it
 
 # 2. Ship — deploy
 php siro deploy

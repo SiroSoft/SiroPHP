@@ -35,7 +35,42 @@ if (is_file($envFile)) {
             }
             $key = trim(substr($line, 0, $pos));
             $value = trim(substr($line, $pos + 1));
-            if ($key !== '') {
+            // Parse exactly like Siro\Core\Env::load(): strip an inline
+            // comment (a '#' at the start or preceded by whitespace,
+            // outside quotes) and surrounding quotes. The old naive
+            // parse putenv()'d the raw value including the comment, and
+            // because real env wins in Env::load(), the framework then
+            // saw e.g. DB_CONNECTION="sqlite   # Database engine: ..." —
+            // `php siro serve` 500'd on every DB-touching route while
+            // the CLI (which never loads this router) worked fine.
+            if ($value !== '' && str_contains($value, '#')) {
+                $inSingle = false;
+                $inDouble = false;
+                $length = strlen($value);
+                for ($i = 0; $i < $length; $i++) {
+                    $char = $value[$i];
+                    if ($char === "'" && !$inDouble) {
+                        $inSingle = !$inSingle;
+                    } elseif ($char === '"' && !$inSingle) {
+                        $inDouble = !$inDouble;
+                    } elseif (
+                        $char === '#' && !$inSingle && !$inDouble
+                        && ($i === 0 || $value[$i - 1] === ' ' || $value[$i - 1] === "\t")
+                    ) {
+                        $value = trim(substr($value, 0, $i));
+                        break;
+                    }
+                }
+            }
+            if (
+                strlen($value) >= 2
+                && (($value[0] === '"' && str_ends_with($value, '"'))
+                    || ($value[0] === "'" && str_ends_with($value, "'")))
+            ) {
+                $value = substr($value, 1, -1);
+            }
+            // Real server environment wins, same as Env::load() (M18).
+            if ($key !== '' && getenv($key) === false) {
                 putenv($key . '=' . $value);
             }
         }

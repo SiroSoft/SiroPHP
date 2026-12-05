@@ -64,7 +64,7 @@ Recommended default: **"Ship fast. Debug faster."**
 ## 6. Call To Action (README / docs hero)
 
 ```bash
-php siro make:crud products     # CRUD API in 2 seconds
+php siro make:crud widgets     # CRUD API in 2 seconds
 php siro serve                  # run it
 php siro t GET /api/products    # test it
 # ... it fails?

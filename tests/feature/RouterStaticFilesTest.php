@@ -61,11 +61,16 @@ final class RouterStaticFilesTest extends TestCase
 
         $nul = DIRECTORY_SEPARATOR === '\\' ? 'NUL' : '/dev/null';
         $descriptors = [0 => ['file', $nul, 'r'], 1 => ['file', $nul, 'w'], 2 => ['file', $nul, 'w']];
-        $cmd = 'php -S 127.0.0.1:' . self::PORT
-            . ' -t ' . escapeshellarg(self::$docroot)
-            . ' ' . escapeshellarg(self::$docroot . '/router.php');
+        // Array form: a shell-string command leaves an orphan php -S
+        // behind on proc_terminate (the shell dies, the server does
+        // not), holding the port and any inherited fds.
         $pipes = null;
-        $proc = proc_open($cmd, $descriptors, $pipes, self::$docroot);
+        $proc = proc_open(
+            [PHP_BINARY, '-S', '127.0.0.1:' . self::PORT, '-t', self::$docroot, self::$docroot . '/router.php'],
+            $descriptors,
+            $pipes,
+            self::$docroot
+        );
         if (!is_resource($proc)) {
             self::markTestSkipped('Could not boot php -S.');
         }
