@@ -41,6 +41,6 @@
          `vendor/bin/phpunit` exit 1 with "No code coverage driver
          available" on machines without Xdebug/PCOV, even when every
          test passes. Coverage runs pass flags explicitly
-         (composer test:coverage / CI --coverage-text). -->
+         (composer test:coverage / CI coverage-text flag). -->
 
 </phpunit>
