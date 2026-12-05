@@ -7,9 +7,9 @@ sidebar_label: K NO WN I SS UE S
 
 # Known Issues & Limitations
 
-## v1.2.0 Known Issues (verified 2026-11-27 against `sirosoft/core` v1.5.0)
+## v1.2.1 Known Issues (verified 2026-12-05 against `sirosoft/core` v1.6.4)
 
-> Entries below were re-checked against the v1.2.0 tree. Items that could
+> Entries below were re-checked against the v1.2.1 tree. Items that could
 > not be verified are marked as such — do not treat this file as a promise
 > that an item is fixed just because its version heading moved.
 

@@ -1,14 +1,14 @@
 {
     "name": "sirosoft/api",
     "description": "Production-first PHP API framework with built-in debugging, replay, and testing workflows",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "type": "project",
     "license": "MIT",
     "minimum-stability": "stable",
     "prefer-stable": true,
     "require": {
         "php": ">=8.4.1",
-        "sirosoft/core": "^1.5.0",
+        "sirosoft/core": "^1.6.4",
         "ext-pdo": "*",
         "ext-json": "*",
         "ext-mbstring": "*"

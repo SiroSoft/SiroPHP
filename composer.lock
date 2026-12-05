@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "35f8716535656d4169e5b9221e30bed8",
+    "content-hash": "9c45f136cc4819d775efbecc0db2df20",
     "packages": [
         {
             "name": "sirosoft/core",
-            "version": "v1.6.2",
+            "version": "v1.6.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/SiroSoft/siro-core.git",
-                "reference": "06e115d07261a28f8071b9868b30b8b44d84da5c"
+                "reference": "817a810f50e887f6134bd6dcd3b0a8f76b0989b6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/SiroSoft/siro-core/zipball/06e115d07261a28f8071b9868b30b8b44d84da5c",
-                "reference": "06e115d07261a28f8071b9868b30b8b44d84da5c",
+                "url": "https://api.github.com/repos/SiroSoft/siro-core/zipball/817a810f50e887f6134bd6dcd3b0a8f76b0989b6",
+                "reference": "817a810f50e887f6134bd6dcd3b0a8f76b0989b6",
                 "shasum": ""
             },
             "require": {
@@ -74,8 +74,8 @@
                 "issues": "https://github.com/SiroSoft/siro-core/issues",
                 "source": "https://github.com/SiroSoft/siro-core"
             },
-            "time": "2026-12-01T03:05:06+00:00",
-            "published-time": "2026-12-01T05:04:48+00:00"
+            "time": "2026-12-05T02:09:11+00:00",
+            "published-time": "2026-12-05T02:44:21+00:00"
         }
     ],
     "packages-dev": [

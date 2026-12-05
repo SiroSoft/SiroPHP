@@ -7,6 +7,12 @@ sidebar_label: R EL EA SE N OT ES
 
 # Release Notes
 
+## v1.2.1 — Core v1.6.4 pin + DX fixes (2026-12-05)
+- Requires `sirosoft/core` ^1.6.4 (lock v1.6.4): Validator `bool`/`size`/`date_format` aliases, first-run `key:generate`, `make:crud` refuses to shadow an existing resource.
+- `php siro serve` no longer 500s on DB routes (router.php parses `.env` like `Env::load()`) and serves Swagger UI static assets (200 on all three docs URLs).
+- Fresh apps no longer 503 on register/login without Redis (`.env.example` ships `THROTTLE_FALLBACK=file` for local; production keeps `fail_closed`).
+- Tutorials generate `widgets` instead of the pre-existing `products` resource; generated tests run and pass out of the box.
+
 ## v1.2.0 — Core v1.5.0 pin (2026-11-27)
 - Requires `sirosoft/core` v1.5.0+ (OAuth2 bridge, auto-CRUD, RFC 7807, webhooks, throttle tiers, contract coverage — all opt-in).
 - PHP floor rises to >= 8.4.1 (core requirement); CI matrix moves to PHP 8.4.
