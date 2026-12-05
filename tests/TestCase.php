@@ -364,6 +364,7 @@ abstract class TestCase extends BaseTestCase
         return $decoded;
     }
 
+    /** @return array<string, string> */
     protected function authenticate(?App $app = null): array
     {
         $app ??= $this->createApp();

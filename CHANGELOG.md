@@ -7,6 +7,8 @@
 - `.env.example` now ships `THROTTLE_FALLBACK=file` for local development: with `APP_ENV=local`, `CACHE_DRIVER=file` and no Redis, the previous `fail_closed` made every throttled route (register, login, generated CRUD) return 503 in a fresh app. Production keeps `fail_closed` (see `docs/examples/.env.production.example`); `routes/api.php` still forces it outside local/testing when an unsafe value is configured.
 - QUICKSTART / STARTER_TEMPLATE / README no longer tell new users to `make:crud products` (or `Product`): the template ships `products` with auth-protected routes and the generator now refuses to shadow an existing resource. The tutorials generate `widgets` instead, document the default `['auth', 'throttle:60,1']` protection and the generated test location (`tests/feature/`), and the starter smoke test registers/logs in before calling the protected endpoint.
 
+- `phpunit.xml` no longer configures coverage reports: bare `vendor/bin/phpunit` (the command `make:crud` prints) exited 1 with "No code coverage driver available" even when all tests passed. Coverage runs pass flags explicitly (`composer test:coverage`, CI). `TestCase::authenticate()` now declares `@return array<string, string>` (baseline entry removed) so generated tests type-check against it.
+
 > Note: this skeleton still pins `sirosoft/core` `^1.5.0` (lock: see `composer.lock`). The DX fixes above pair with the core fixes for siro-core #135/#136; a new skeleton release (with an updated core lock) is needed to ship them to `create-project` users — not cut in this change.
 
 ## v1.2.0 (2026-11-27)
