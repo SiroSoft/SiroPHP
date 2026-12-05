@@ -1,6 +1,21 @@
 # Changelog — SiroPHP Skeleton
 
-## Unreleased
+## v1.2.1 (2026-12-05)
+
+Pin + DX release: skeleton now requires `sirosoft/core` **^1.6.4**
+(lock: v1.6.4, was ^1.5.0 / lock v1.6.2). No breaking changes for
+application code. Core v1.6.4 brings the Validator `bool`/`size`/
+`date_format` aliases, first-run `key:generate`, and `make:crud`
+refusing to shadow an existing resource (siro-core #134/#135/#136).
+
+### Fixed
+- `public/router.php` serves static files from `public/` (Swagger UI
+  assets included): all three docs URLs return 200 under `php siro serve`.
+- Generated `.env` defaults `APP_DEBUG=false`.
+- `tests/bootstrap.php` defaults `APP_ENV=testing`, so a fresh checkout
+  no longer boots as production and 503s on throttle fail-closed.
+- `routes/api.php` header no longer contradicts the code; README badges
+  state PHP >= 8.4.1 and the real CLI command count.
 
 ### Fixed
 - DX dogfood (core 1.6.3): `public/router.php` now parses `.env` exactly like `Env::load()` — inline comments are stripped (outside quotes), quoted values keep their content, and real server env wins. Previously the raw value including the comment was `putenv()`'d and, because real env wins, `php siro serve` returned 500 on every DB-touching route for apps created from `.env.example` while the CLI worked fine. Covered by `tests/feature/RouterEnvParseTest.php` (real `php -S`).
@@ -11,7 +26,6 @@
 
 - `UploadE2eTest` now migrates its own throwaway SQLite DB and passes explicit env to the `php -S` subprocess: it used to inherit whatever DB/throttle config the checkout had, so register 500'd (`no such table: users`) on a fresh clone and 503'd (throttle fail-closed) in a tutorial app.
 
-> Note: this skeleton still pins `sirosoft/core` `^1.5.0` (lock: see `composer.lock`). The DX fixes above pair with the core fixes for siro-core #135/#136; a new skeleton release (with an updated core lock) is needed to ship them to `create-project` users — not cut in this change.
 
 ## v1.2.0 (2026-11-27)
 

@@ -7,7 +7,7 @@
 <div align="center">
 
 [![PHP 8.4.1+](https://img.shields.io/badge/php-%3E%3D8.4.1-brightgreen.svg)](https://php.net)
-[![Tests](https://img.shields.io/badge/tests-763%20tests-brightgreen)](tests/)
+[![Tests](https://img.shields.io/badge/tests-771%20tests-brightgreen)](tests/)
 [![MSI](https://img.shields.io/badge/MSI-83%25-brightgreen)](coverage/)
 [![PHPStan](https://img.shields.io/badge/PHPStan-Level%20Max-brightgreen)](https://phpstan.org)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -152,13 +152,13 @@ my-api/
 ├── app/Models/         # 6 pre-built (User, Product, Category...)
 ├── app/Services/       # 9 pre-built (BaseService pattern)
 ├── database/           # 16 migrations + 8 seeders
-├── tests/              # **763 tests**
+├── tests/              # **771 tests**
 ├── docker-compose.yml  # FrankenPHP + Nginx + Caddy
 ├── Dockerfile          # Production build
 └── deploy/helm/siro-api/ # Helm chart
 ```
 
-**Not an empty skeleton — production-grade, ready to deploy with 763 tests.**
+**Not an empty skeleton — production-grade, ready to deploy with 771 tests.**
 
 ---
 
@@ -167,12 +167,12 @@ my-api/
 | Gate | Result | | Metric | |
 |------|--------|--|--------|---|
 | Core unit/integration | **21,795 — 0 failures** (core v1.5.0) | | Cold boot (Linux) | **~0.5 ms** (benchmark.php) |
-| App tests | **763 — 0 failures** in default and defects-first order (core v1.6.2, verified 2026-12-03; v1.2.0 fixed the order-dependent RBAC test-isolation defect, and the two remaining order-dependent feature tests were fixed to use deterministic roles) | | Cold boot (Win) | **~2.4 ms** (measured) |
+| App tests | **771 — 0 failures** (core v1.6.4, verified 2026-12-05; v1.2.0 fixed the order-dependent RBAC test-isolation defect, and the two remaining order-dependent feature tests were fixed to use deterministic roles) | | Cold boot (Win) | **~2.4 ms** (measured) |
 | Fuzz tests | **17,981 — 0 failures** | | Route dispatch | **~361K ops/sec** |
 | DAST security | **157 — 0 failures** | | Memory baseline | **~4 MB** |
 | PHPStan | **Level Max — 0 errors** | | Full-stack | **~404K ops/sec** |
 | Composer audit | **0 vulnerabilities** | | | |
-| Mutation testing | **MSI 83%** (measured 2026-11-27 vs core v1.5.0; not re-measured vs v1.6.2) | | Line coverage | **80%+** (measured 2026-11-27 vs core v1.5.0; not re-measured vs v1.6.2) |
+| Mutation testing | **MSI 83%** (measured 2026-11-27 vs core v1.5.0; not re-measured vs v1.6.4) | | Line coverage | **80%+** (measured 2026-11-27 vs core v1.5.0; not re-measured vs v1.6.4) |
 
 ---
 

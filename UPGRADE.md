@@ -1,5 +1,16 @@
 # Upgrade Guide
 
+## v1.2.0 → v1.2.1
+
+### Overview
+
+Core pin `^1.5.0` → `^1.6.4` (lock v1.6.4). **No breaking changes** for
+application code. Existing apps only need `composer update sirosoft/core`
+to pick up the core fixes (Validator aliases, first-run `key:generate`,
+`make:crud` shadow refusal); the skeleton-side fixes (router.php `.env`
+parsing + static files, `.env.example` throttle default, tutorial
+resource rename) apply to newly created projects.
+
 ## v1.1.1 → v1.2.0
 
 ### Overview
