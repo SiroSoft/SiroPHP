@@ -116,8 +116,11 @@ final class AuthController
         $userData = $this->userService->getByEmail($email);
 
         if ($userData === null || !isset($userData['password']) || !is_string($userData['password'])) {
-            // Normalize timing to prevent user enumeration
-            password_verify('dummy', '$2y$12$dummyhashdummyhashdummyhashdummyhashdummyhashdummyhashdummyhashdu');
+            // Normalize timing to prevent user enumeration. The result
+            // is intentionally discarded; assign it so the call is not
+            // a no-op statement (PHPStan function.resultUnused).
+            $timingPad = password_verify('dummy', '$2y$12$dummyhashdummyhashdummyhashdummyhashdummyhashdummyhashdummyhashdu');
+            unset($timingPad);
             return Response::error('Invalid credentials', 401);
         }
 
