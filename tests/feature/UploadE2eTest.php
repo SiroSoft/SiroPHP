@@ -55,8 +55,7 @@ final class UploadE2eTest extends TestCase
         // inherited .env throttle config 503'd it instead). Migrate a
         // throwaway SQLite DB and pass the whole config explicitly.
         self::$tmpDb = sys_get_temp_dir() . '/siro-upload-e2e-' . bin2hex(random_bytes(4)) . '.db';
-        $env = getenv();
-        $env = array_merge(is_array($env) ? $env : [], [
+        $env = array_merge(getenv(), [
             'APP_ENV' => 'testing',
             'DB_CONNECTION' => 'sqlite',
             'DB_DATABASE' => self::$tmpDb,
