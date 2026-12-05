@@ -25,6 +25,8 @@ final class UploadE2eTest extends TestCase
 
     private static string $tmpPng = '';
 
+    private static string $tmpDb = '';
+
     public static function setUpBeforeClass(): void
     {
         parent::setUpBeforeClass();
@@ -46,6 +48,40 @@ final class UploadE2eTest extends TestCase
             self::markTestSkipped('Port ' . self::PORT . ' is busy; cannot boot e2e server.');
         }
 
+        // The subprocess app needs a migrated database of its own. It
+        // used to inherit whatever DB the checkout happened to have:
+        // on a fresh clone storage/test.db is absent/empty, so register
+        // 500'd with "no such table: users" (and in a tutorial app the
+        // inherited .env throttle config 503'd it instead). Migrate a
+        // throwaway SQLite DB and pass the whole config explicitly.
+        self::$tmpDb = sys_get_temp_dir() . '/siro-upload-e2e-' . bin2hex(random_bytes(4)) . '.db';
+        $env = getenv();
+        $env = array_merge(is_array($env) ? $env : [], [
+            'APP_ENV' => 'testing',
+            'DB_CONNECTION' => 'sqlite',
+            'DB_DATABASE' => self::$tmpDb,
+            'THROTTLE_FALLBACK' => 'disabled',
+            'JWT_SECRET' => 'upload-e2e-test-secret-0123456789abcdef',
+        ]);
+        $migrate = proc_open(
+            [PHP_BINARY, $base . '/siro', 'migrate'],
+            [0 => ['file', DIRECTORY_SEPARATOR === '\\' ? 'NUL' : '/dev/null', 'r'],
+             1 => ['pipe', 'w'], 2 => ['pipe', 'w']],
+            $migratePipes,
+            $base,
+            $env
+        );
+        if (!is_resource($migrate)) {
+            self::markTestSkipped('Could not run migrations for e2e server.');
+        }
+        stream_get_contents($migratePipes[1]);
+        stream_get_contents($migratePipes[2]);
+        fclose($migratePipes[1]);
+        fclose($migratePipes[2]);
+        if (proc_close($migrate) !== 0) {
+            self::markTestSkipped('Migrations failed for e2e server.');
+        }
+
         // 'NUL' is a Windows-only device. On Linux proc_open with 'NUL'
         // fails (and even creates a stray file named NUL in the cwd),
         // so setUpBeforeClass skipped both e2e tests. Use /dev/null.
@@ -53,10 +89,13 @@ final class UploadE2eTest extends TestCase
         $descriptors = [0 => ['file', $nul, 'r'], 1 => ['file', $nul, 'w'], 2 => ['file', $nul, 'w']];
         // Plain php -S with the framework router (same stack manual QA uses).
         // TCP connect = ready (never blocks on app-level health checks).
-        $cmd = 'php -S 127.0.0.1:' . self::PORT
-            . ' -t ' . escapeshellarg($base . '/public')
-            . ' ' . escapeshellarg($base . '/public/router.php');
-        $proc = proc_open($cmd, $descriptors, $pipes, $base);
+        $proc = proc_open(
+            [PHP_BINARY, '-S', '127.0.0.1:' . self::PORT, '-t', $base . '/public', $base . '/public/router.php'],
+            $descriptors,
+            $pipes,
+            $base,
+            $env
+        );
         if (!is_resource($proc)) {
             self::markTestSkipped('Could not boot php -S.');
         }
@@ -90,6 +129,9 @@ final class UploadE2eTest extends TestCase
         self::$server = null;
         if (self::$tmpPng !== '' && is_file(self::$tmpPng)) {
             @unlink(self::$tmpPng);
+        }
+        if (self::$tmpDb !== '' && is_file(self::$tmpDb)) {
+            @unlink(self::$tmpDb);
         }
         parent::tearDownAfterClass();
     }

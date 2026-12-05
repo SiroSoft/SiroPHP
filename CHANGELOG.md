@@ -9,6 +9,8 @@
 
 - `phpunit.xml` no longer configures coverage reports: bare `vendor/bin/phpunit` (the command `make:crud` prints) exited 1 with "No code coverage driver available" even when all tests passed. Coverage runs pass flags explicitly (`composer test:coverage`, CI). `TestCase::authenticate()` now declares `@return array<string, string>` (baseline entry removed) so generated tests type-check against it.
 
+- `UploadE2eTest` now migrates its own throwaway SQLite DB and passes explicit env to the `php -S` subprocess: it used to inherit whatever DB/throttle config the checkout had, so register 500'd (`no such table: users`) on a fresh clone and 503'd (throttle fail-closed) in a tutorial app.
+
 > Note: this skeleton still pins `sirosoft/core` `^1.5.0` (lock: see `composer.lock`). The DX fixes above pair with the core fixes for siro-core #135/#136; a new skeleton release (with an updated core lock) is needed to ship them to `create-project` users — not cut in this change.
 
 ## v1.2.0 (2026-11-27)
