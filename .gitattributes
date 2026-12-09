@@ -37,3 +37,26 @@ docker-compose.yml text
 # Git files
 .gitattributes text
 .gitignore text
+
+# --- export-ignore: keep create-project dist lean ---
+# Kept in dist (the created project needs them): app/, config/, database/,
+# public/, routes/, storage/, siro, siro-completion.*, preload.php,
+# composer.json, .env.example, .gitignore, .gitattributes, .dockerignore,
+# Dockerfile, docker-compose.yml, docker/, deploy/, Makefile,
+# _ide_helper.php, .phpstorm.meta.php, README.md, LICENSE, CHANGELOG.md,
+# SECURITY.md, UPGRADE.md.
+# NOTE: AGENTS.md / CLAUDE.md / llms.txt (PR #115) must ship with
+# create-project for coding agents — do NOT export-ignore them.
+/tests export-ignore
+/docs export-ignore
+/scripts export-ignore
+/.github export-ignore
+/composer.lock export-ignore
+/phpunit.xml export-ignore
+/phpstan.neon export-ignore
+/phpstan-baseline.neon export-ignore
+/phpcs.xml export-ignore
+/.env.testing export-ignore
+/.editorconfig export-ignore
+/CONTRIBUTING.md export-ignore
+/CODE_OF_CONDUCT.md export-ignore
