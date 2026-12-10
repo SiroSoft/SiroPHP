@@ -7,7 +7,8 @@ sidebar_label: R EL EA SE N OT ES
 
 # Release Notes
 
-## v1.2.2 — Leaner create-project dist (unreleased)
+## v1.2.2 — Leaner create-project dist + agent files (unreleased)
+- `AGENTS.md` + `CLAUDE.md` + `llms.txt` ship in new apps (#115).
 - `.gitattributes` export-ignore (#116): dist no longer ships tests/docs/dev tooling.
 - Core constraint unchanged: `sirosoft/core` ^1.6.4 (admits v1.6.5 once tagged).
 

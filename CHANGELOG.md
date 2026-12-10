@@ -2,10 +2,16 @@
 
 ## v1.2.2 (unreleased — awaiting tag decision)
 
-Packaging patch. **No breaking changes**, no application-code changes.
+Packaging + agent-DX patch. **No breaking changes**, no application-code changes.
 Core constraint stays `sirosoft/core` **^1.6.4** (admits core v1.6.5 once
 tagged; `composer.lock` refresh to v1.6.5 happens after the core tag —
 see release checklist).
+
+### Added
+- `AGENTS.md` + `CLAUDE.md` + `llms.txt` ship in new apps (#115, merged to
+  main 11 Dec 2026 as `2686dcf`, cherry-picked onto this release branch):
+  coding-agent context for fresh checkouts and create-project apps. These
+  files are deliberately not export-ignored.
 
 ### Changed
 - `.gitattributes` export-ignore (#116): create-project dist no longer
