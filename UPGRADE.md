@@ -1,5 +1,10 @@
 # Upgrade Guide
 
+## v1.2.1 → v1.2.2
+
+Packaging only (export-ignore, #116). **No breaking changes**; existing
+apps need no action. New projects created from v1.2.2 get a leaner dist.
+
 ## v1.2.0 → v1.2.1
 
 ### Overview

@@ -1,5 +1,17 @@
 # Changelog — SiroPHP Skeleton
 
+## v1.2.2 (unreleased — awaiting tag decision)
+
+Packaging patch. **No breaking changes**, no application-code changes.
+Core constraint stays `sirosoft/core` **^1.6.4** (admits core v1.6.5 once
+tagged; `composer.lock` refresh to v1.6.5 happens after the core tag —
+see release checklist).
+
+### Changed
+- `.gitattributes` export-ignore (#116): create-project dist no longer
+  ships tests/docs/dev tooling — effective from this release; dist size
+  to be re-measured after tagging.
+
 ## v1.2.1 (2026-12-05)
 
 Pin + DX release: skeleton now requires `sirosoft/core` **^1.6.4**

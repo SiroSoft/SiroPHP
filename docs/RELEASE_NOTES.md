@@ -7,6 +7,10 @@ sidebar_label: R EL EA SE N OT ES
 
 # Release Notes
 
+## v1.2.2 — Leaner create-project dist (unreleased)
+- `.gitattributes` export-ignore (#116): dist no longer ships tests/docs/dev tooling.
+- Core constraint unchanged: `sirosoft/core` ^1.6.4 (admits v1.6.5 once tagged).
+
 ## v1.2.1 — Core v1.6.4 pin + DX fixes (2026-12-05)
 - Requires `sirosoft/core` ^1.6.4 (lock v1.6.4): Validator `bool`/`size`/`date_format` aliases, first-run `key:generate`, `make:crud` refuses to shadow an existing resource.
 - `php siro serve` no longer 500s on DB routes (router.php parses `.env` like `Env::load()`) and serves Swagger UI static assets (200 on all three docs URLs).
