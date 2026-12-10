@@ -1,0 +1,48 @@
+# SiroPHP
+
+> Production-first PHP API framework. One runtime dependency
+> (`sirosoft/core`), PHP >= 8.4.1, JWT auth, Active Record ORM, migrations,
+> queue, mail, validation, rate limiting, OpenAPI, and a 105-command CLI
+> (`php siro`). This file indexes the documentation shipped inside a
+> generated SiroPHP application; `AGENTS.md` in the same directory is the
+> working contract for coding agents.
+
+## Start here
+
+- [AGENTS.md](AGENTS.md): layout, hard rules, commands, traps, verification for coding agents
+- [Quick Start](docs/guides/QUICKSTART.md): build and ship an API in five minutes
+- [Starter Template](docs/guides/STARTER_TEMPLATE.md): complete copy-run path — CRUD generation, OpenAPI, Docker, deployment
+- [CLI Reference](docs/api/CLI.md): every `php siro` command (`make:crud`, `migrate`, `api:test`, `api:why`, ...)
+- [Response Contract](docs/conventions/responses.md): the standard `{success, message, data, meta}` envelope
+
+## Guides
+
+- [Authentication](docs/guides/AUTHENTICATION.md): JWT register/login/refresh, protected routes
+- [Validation](docs/guides/VALIDATION.md): strict pipe-rule validation
+- [Database](docs/guides/DATABASE.md): connections, migrations, seeders
+- [Testing](docs/guides/TESTING.md): PHPUnit structure and helpers
+- [Caching](docs/guides/CACHING.md)
+- [Queue & Mail](docs/guides/QUEUE_MAIL.md)
+- [Events](docs/guides/EVENTS.md)
+- [File Upload](docs/guides/FILE_UPLOAD.md)
+- [API Versioning](docs/guides/API_VERSIONING.md)
+- [I18N](docs/guides/I18N.md)
+- [Deployment](docs/guides/DEPLOYMENT.md)
+- [Debug Workflow](docs/guides/DEBUG_WORKFLOW.md): `api:why`, replay, traces
+- [Laravel Migration](docs/guides/LARAVEL_MIGRATION.md)
+
+## API reference
+
+- [Index](docs/api/index.md)
+- [Router](docs/api/Router.md), [Request](docs/api/Request.md), [Response](docs/api/Response.md)
+- [Model](docs/api/Model.md), [Validation](docs/api/Validation.md), [Middleware](docs/api/Middleware.md)
+- [Container](docs/api/Container.md), [Config](docs/api/Config.md), [Console](docs/api/Console.md)
+- [Queue](docs/api/Queue.md), [Mail](docs/api/Mail.md), [Events](docs/api/Events.md), [Schedule](docs/api/Schedule.md)
+- [Testing](docs/api/Testing.md), [Pagination](docs/api/Pagination.md), [Resource](docs/api/Resource.md)
+
+## Project
+
+- [Known Issues](docs/KNOWN_ISSUES.md): verified limitations of this version
+- [Architecture](docs/ARCHITECTURE.md)
+- [Online documentation](https://sirophp.com/docs)
+- [Website](https://sirophp.com)
