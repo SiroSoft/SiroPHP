@@ -1,6 +1,20 @@
 {
     "name": "sirosoft/api",
-    "description": "Production-first PHP API framework with built-in debugging, replay, and testing workflows",
+    "description": "AI-native PHP API framework: zero-dependency core, production trace & replay, MCP for AI agents",
+    "keywords": [
+        "php",
+        "framework",
+        "api-framework",
+        "php-framework",
+        "rest-api",
+        "ai-native",
+        "mcp",
+        "jwt",
+        "orm",
+        "crud-generator",
+        "lightweight",
+        "php84"
+    ],
     "version": "1.2.1",
     "type": "project",
     "license": "MIT",
