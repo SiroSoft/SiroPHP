@@ -1,7 +1,8 @@
 <div align="center">
   <h1>⚡ Siro</h1>
-  <p><strong>Production-first API framework for PHP.</strong><br>
-  Debug real production requests from your terminal. One runtime dependency: the core engine.</p>
+  <p><strong>Production-first, AI-native API framework for PHP.</strong><br>
+  Debug real production requests from your terminal. One runtime dependency: the core engine.<br>
+  Your AI agent gets AGENTS.md, llms.txt and an MCP server out of the box.</p>
 </div>
 
 <div align="center">
@@ -107,7 +108,7 @@ php siro deploy
 # 3. Why — debug production failure
 php siro why
 
-# 4. Replay & diff — so sánh trước/sau fix (risk-aware)
+# 4. Replay & diff — compare before/after the fix (risk-aware)
 php siro replay siro_a1b2c3d4 --diff
 ```
 
@@ -125,7 +126,7 @@ php siro fix
 # 6. Test — generate from real trace
 php siro make:test --from-trace=siro_a1b2c3d4
 
-# 7. Regression — verify không break
+# 7. Regression — verify nothing broke
 php siro test:regression --fail
 ```
 
@@ -141,6 +142,46 @@ php siro test:regression --fail
 | `test:regression` | Replay all traces, detect regressions | System gets stronger over time |
 | `make:crud` | Full CRUD in 2 seconds | Model + Controller + Migration + Routes + Tests |
 | `fix` | Watch mode — auto re-test on save | Fix and verify in one loop |
+
+---
+
+## AI-native, not AI-bolted-on
+
+A new Siro app ships with the context your coding agent needs, and a server it can call:
+
+- **`AGENTS.md` / `CLAUDE.md` / `llms.txt`** in every generated app — conventions, commands and guardrails, versioned with your code.
+- **[Siro MCP Server](https://github.com/SiroSoft/siro-mcp-server)** — 9 MCP tools over a whitelist of 35 CLI commands; mutations require operator approval.
+- **Trace + replay for agents too** — when production breaks, the agent reads the same trace you do instead of guessing from logs.
+
+Honest status: the in-core `Ai/` provider module is **experimental** (OpenAI-compatible path proven; other providers not yet live-verified). The agent tooling above is shipped and versioned today.
+
+---
+
+## Measured, not marketed
+
+Small-hosting benchmark, 1 CPU, feature workload (CRUD/auth), December 2026 — full method and raw logs in [siro-core/BENCHMARK.md](https://github.com/SiroSoft/siro-core/blob/main/BENCHMARK.md):
+
+| Framework | req/s | Notes |
+|---|---:|---|
+| Slim 4 | 92.0 | minimal micro-framework |
+| Symfony 7 (API mode) | 84.9 | |
+| API Platform 4 | 84.4 | without ApiResource/Doctrine in this run |
+| **SiroPHP** | **81.2** | **2nd-lowest RAM (126.1 MiB RSS); vendor = 1 package, 6.1 MiB — only Slim is lighter** |
+| Yii 3 | 74.0 | |
+| Laravel 12 | 58.4 | |
+
+Caveats, because you should not trust a benchmark without them: `php -S` server, host not perfectly quiet, one machine. Reproduce it with the harness in siro-core and tell us where we are wrong.
+
+---
+
+## Built with SiroPHP
+
+Not a toy demo — two production systems run on this framework:
+
+- **[SiroCommerce](https://ecommerce.sirophp.com/)** — e-commerce platform with a 62-plugin catalog, storefront + admin. Community edition: [SiroCommerce-Community](https://github.com/SiroSoft/SiroCommerce-Community).
+- **[SiroERP-Lite](https://erp-lite.sirophp.com/)** — ERP for SMEs (inventory, orders, accounting), landing in 4 languages, hardened through repeated UAT rounds.
+
+Admin frontends: [Siro Admin Next](https://github.com/SiroSoft/siro-admin-next) (Next.js) · Siro Admin Nuxt (Vue).
 
 ---
 
@@ -166,8 +207,8 @@ my-api/
 
 | Gate | Result | | Metric | |
 |------|--------|--|--------|---|
-| Core unit/integration | **21,795 — 0 failures** (core v1.5.0) | | Cold boot (Linux) | **~0.5 ms** (benchmark.php) |
-| App tests | **771 — 0 failures** (core v1.6.4, verified 2026-12-05; v1.2.0 fixed the order-dependent RBAC test-isolation defect, and the two remaining order-dependent feature tests were fixed to use deterministic roles) | | Cold boot (Win) | **~2.4 ms** (measured) |
+| Core unit/integration | **23,357 — 0 failures** (core v1.6.5 release gate) | | Cold boot (Linux) | **~0.5 ms** (benchmark.php) |
+| App tests | **771 — 0 failures** (skeleton v1.2.2, verified 2026-12-11) | | Cold boot (Win) | **~2.4 ms** (measured) |
 | Fuzz tests | **17,981 — 0 failures** | | Route dispatch | **~361K ops/sec** |
 | DAST security | **157 — 0 failures** | | Memory baseline | **~4 MB** |
 | PHPStan | **Level Max — 0 errors** | | Full-stack | **~404K ops/sec** |
@@ -216,7 +257,10 @@ PHP 8.4.1+ with `ext-pdo`, `ext-json`, `ext-mbstring`.
     <a href="https://sirophp.com">Website</a> ·
     <a href="https://sirophp.com/docs">Docs</a> ·
     <a href="https://github.com/SiroSoft/siro-core">Core</a> ·
+    <a href="https://github.com/SiroSoft/siro-mcp-server">MCP Server</a> ·
+    <a href="https://github.com/SiroSoft/SiroPHP/discussions">Discussions</a> ·
     <a href="https://packagist.org/packages/sirosoft/api">Packagist</a>
   </p>
+  <p>If Siro saves you one production debugging session, a star helps other PHP devs find it.</p>
   <p>MIT © <a href="https://sirophp.com">SiroSoft</a></p>
 </div>
