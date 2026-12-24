@@ -1,5 +1,33 @@
 # Changelog — SiroPHP Skeleton
 
+## v1.2.3 (2026-12-24)
+
+Security patch release (audit 2026-12-24, findings F2 + F3). No breaking
+changes for legitimate clients; two behaviours that were vulnerabilities
+are now rejected/ignored as described below.
+
+### Fixed
+- **F2 — token revocation.** Logout now revokes all refresh tokens in
+  addition to bumping `token_version`; previously the pre-logout refresh
+  token could still mint a fresh token pair. Refresh rotation now
+  rejects a stale `ver` claim and a stored `user_id` that does not match
+  the token subject. Changing a password (`PUT /api/profile/password`
+  and the password field of `PUT /api/users/{id}`) now bumps
+  `token_version` and revokes all refresh tokens, matching the existing
+  password-reset contract. `token_version` bumps are atomic SQL
+  increments and version reads go fresh to the DB. Also fixed
+  `PUT /api/users/{id}` returning 500 whenever `current_password` was
+  sent (unknown `required_with` validation rule).
+- **F3 — order price tampering.** `POST /api/orders` now snapshots each
+  item price and computes the total from `products.price` in the
+  database (read fresh, not via a cached model). A client-supplied item
+  `price` is accepted for backward compatibility but ignored, and may
+  be omitted; previously a client could order a 1500 product for 0.01.
+  An empty `items` array is now a 422 instead of a zero-total order.
+
+Covered by `tests/feature/SecurityTokenRevocationTest.php` and
+`tests/feature/SecurityOrderPricingTest.php`.
+
 ## v1.2.1 (2026-12-05)
 
 Pin + DX release: skeleton now requires `sirosoft/core` **^1.6.4**

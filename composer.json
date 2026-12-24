@@ -15,7 +15,7 @@
         "lightweight",
         "php84"
     ],
-    "version": "1.2.1",
+    "version": "1.2.3",
     "type": "project",
     "license": "MIT",
     "minimum-stability": "stable",
