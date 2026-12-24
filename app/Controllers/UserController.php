@@ -250,7 +250,6 @@ final class UserController extends Controller
             'name' => 'min:3|max:120',
             'email' => 'email|max:255',
             'password' => 'min:8|max:255',
-            'current_password' => 'required_with:password',
         ]);
 
         $rawBody = $request->all();
@@ -274,7 +273,9 @@ final class UserController extends Controller
 
         if (isset($data['password'])) {
             $existingUser = $this->service->getById($id);
-            $currentPassword = is_string($data['current_password'] ?? null) ? $data['current_password'] : '';
+            // Read from the raw body: the validator has no required_with
+            // rule, and listing current_password there 500s when present.
+            $currentPassword = is_string($rawBody['current_password'] ?? null) ? $rawBody['current_password'] : '';
             $existingPassword = $existingUser !== null ? $existingUser->getAttribute('password') : '';
             if (!is_string($existingPassword) || $existingPassword === '' || !password_verify($currentPassword, $existingPassword)) {
                 return $this->error('Validation failed', 422, [
