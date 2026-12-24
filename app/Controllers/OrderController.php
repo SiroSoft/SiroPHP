@@ -150,13 +150,18 @@ final class OrderController extends Controller
                 ]);
             }
             $productId = is_numeric($item['product_id']) ? (int) $item['product_id'] : 0;
-            $product = \App\Models\Product::find($productId);
-            if ($product === null) {
+            // Read the price fresh from the DB, not via Product::find():
+            // a cached model copy must never decide what a customer pays.
+            $productRow = \Siro\Core\Database::first(
+                'SELECT price FROM products WHERE id = ?',
+                [$productId]
+            );
+            if ($productRow === null) {
                 return $this->error('Validation failed', 422, [
                     "items.$i.product_id" => ['Product not found'],
                 ]);
             }
-            $dbPrice = $product->getAttribute('price');
+            $dbPrice = $productRow['price'] ?? null;
             $snapshotItems[] = [
                 'product_id' => $productId,
                 'price' => is_numeric($dbPrice) ? round((float) $dbPrice, 2) : 0.0,
