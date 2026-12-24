@@ -103,11 +103,14 @@ final class OrderController extends Controller
     /**
      * Create a new order with line items.
      *
-     * Validates customer info, items (product existence, price > 0, quantity > 0),
-     * calculates total, and sets status to 'pending'.
+     * Validates customer info and items (product existence, quantity > 0),
+     * calculates the total from the product prices stored in the database,
+     * and sets status to 'pending'. A client-supplied item price is accepted
+     * for backward compatibility but ignored — it is never trusted — and
+     * may be omitted entirely.
      *
      * POST /api/orders
-     * Body: { customer_name: string, customer_email: string, items: array<{product_id: int, price: float, quantity: int}> }
+     * Body: { customer_name: string, customer_email: string, items: array<{product_id: int, quantity: int, price?: float}> }
      *
      * @param Request $request Incoming HTTP request with order data
      * @return Response Created order (201) or error (422)
@@ -120,38 +123,52 @@ final class OrderController extends Controller
         ]);
 
         $items = $request->input('items');
-        if (!is_array($items)) {
+        if (!is_array($items) || $items === []) {
             return $this->error('Validation failed', 422, [
-                'items' => ['Items must be an array'],
+                'items' => ['Items must be a non-empty array'],
             ]);
         }
+        // Snapshot each line from the database: the stored item price and
+        // the order total always come from products.price, never from a
+        // client-supplied price (accepted for BC, ignored, may be omitted).
+        $snapshotItems = [];
         foreach ($items as $i => $item) {
-            if (!is_array($item) || !isset($item['product_id'], $item['price'], $item['quantity'])) {
+            if (!is_array($item) || !isset($item['product_id'], $item['quantity'])) {
                 return $this->error('Validation failed', 422, [
-                    "items.$i" => ['Each item must have product_id, price, and quantity'],
+                    "items.$i" => ['Each item must have product_id and quantity'],
                 ]);
             }
-            $price = $item['price'];
-            $quantity = $item['quantity'];
-            if (!is_numeric($price) || (float) $price <= 0) {
+            if (isset($item['price']) && (!is_numeric($item['price']) || (float) $item['price'] <= 0)) {
                 return $this->error('Validation failed', 422, [
                     "items.$i.price" => ['Price must be greater than 0'],
                 ]);
             }
+            $quantity = $item['quantity'];
             if (!is_int($quantity) || $quantity <= 0) {
                 return $this->error('Validation failed', 422, [
                     "items.$i.quantity" => ['Quantity must be a positive integer'],
                 ]);
             }
             $productId = is_numeric($item['product_id']) ? (int) $item['product_id'] : 0;
-            $product = \App\Models\Product::find($productId);
-            if ($product === null) {
+            // Read the price fresh from the DB, not via Product::find():
+            // a cached model copy must never decide what a customer pays.
+            $productRow = \Siro\Core\Database::first(
+                'SELECT price FROM products WHERE id = ?',
+                [$productId]
+            );
+            if ($productRow === null) {
                 return $this->error('Validation failed', 422, [
                     "items.$i.product_id" => ['Product not found'],
                 ]);
             }
+            $dbPrice = $productRow['price'] ?? null;
+            $snapshotItems[] = [
+                'product_id' => $productId,
+                'price' => is_numeric($dbPrice) ? round((float) $dbPrice, 2) : 0.0,
+                'quantity' => $quantity,
+            ];
         }
-        $validated['items'] = $items;
+        $validated['items'] = $snapshotItems;
 
         $currentUser = $request->user();
         $currentUserId = 0;
@@ -160,7 +177,7 @@ final class OrderController extends Controller
         }
         $validated['user_id'] = $currentUserId;
 
-        $validated['total'] = $this->calculateTotal($items);
+        $validated['total'] = $this->calculateTotal($snapshotItems);
         $validated['status'] = 'pending';
 
         $order = $this->service->create($validated);
