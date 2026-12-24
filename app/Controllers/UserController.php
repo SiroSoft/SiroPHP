@@ -132,8 +132,10 @@ final class UserController extends Controller
 
         $rawBody = $request->all();
         if (isset($rawBody['avatar'])) {
-            if ($rawBody['avatar'] !== ''
-                && !ImagePath::isAllowedCoverOrUrl($rawBody['avatar'], ['avatars', 'uploads'])) {
+            if (
+                $rawBody['avatar'] !== ''
+                && !ImagePath::isAllowedCoverOrUrl($rawBody['avatar'], ['avatars', 'uploads'])
+            ) {
                 return $this->error('Validation failed', 422, [
                     'avatar' => ['Avatar must be an https URL or an uploaded file under /storage/'],
                 ]);
@@ -208,8 +210,10 @@ final class UserController extends Controller
             };
         }
         if (isset($rawBody['avatar'])) {
-            if ($rawBody['avatar'] !== ''
-                && !ImagePath::isAllowedCoverOrUrl($rawBody['avatar'], ['avatars', 'uploads'])) {
+            if (
+                $rawBody['avatar'] !== ''
+                && !ImagePath::isAllowedCoverOrUrl($rawBody['avatar'], ['avatars', 'uploads'])
+            ) {
                 return $this->error('Validation failed', 422, [
                     'avatar' => ['Avatar must be an https URL or an uploaded file under /storage/'],
                 ]);
@@ -275,8 +279,10 @@ final class UserController extends Controller
             };
         }
         if (isset($rawBody['avatar'])) {
-            if ($rawBody['avatar'] !== ''
-                && !ImagePath::isAllowedCoverOrUrl($rawBody['avatar'], ['avatars', 'uploads'])) {
+            if (
+                $rawBody['avatar'] !== ''
+                && !ImagePath::isAllowedCoverOrUrl($rawBody['avatar'], ['avatars', 'uploads'])
+            ) {
                 return $this->error('Validation failed', 422, [
                     'avatar' => ['Avatar must be an https URL or an uploaded file under /storage/'],
                 ]);
@@ -287,8 +293,10 @@ final class UserController extends Controller
             $data['phone'] = $rawBody['phone'];
         }
         if (isset($rawBody['cover_image'])) {
-            if ($rawBody['cover_image'] !== ''
-                && !ImagePath::isAllowedCoverOrUrl($rawBody['cover_image'], ['uploads', 'avatars'])) {
+            if (
+                $rawBody['cover_image'] !== ''
+                && !ImagePath::isAllowedCoverOrUrl($rawBody['cover_image'], ['uploads', 'avatars'])
+            ) {
                 return $this->error('Validation failed', 422, [
                     'cover_image' => ['Cover image must be an https URL or an uploaded file under /storage/'],
                 ]);

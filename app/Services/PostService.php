@@ -81,8 +81,10 @@ final class PostService extends AbstractService
      */
     public function update(int $id, array $data): ?\Siro\Core\Model
     {
-        if (array_key_exists('image', $data) && $data['image'] !== ''
-            && !ImagePath::isStoredImage($data['image'], 'posts')) {
+        if (
+            array_key_exists('image', $data) && $data['image'] !== ''
+            && !ImagePath::isStoredImage($data['image'], 'posts')
+        ) {
             unset($data['image']); // never persist an arbitrary path (F1)
         }
         $existing = $this->repo->findById($id);
@@ -90,8 +92,10 @@ final class PostService extends AbstractService
         // instance update() then mutates in place.
         $old = $existing?->toArray()['image'] ?? null;
         $updated = $this->repo->update($id, $data);
-        if ($updated !== null && array_key_exists('image', $data)
-            && is_string($old) && $old !== $data['image']) {
+        if (
+            $updated !== null && array_key_exists('image', $data)
+            && is_string($old) && $old !== $data['image']
+        ) {
             self::deleteCoverFile($old);
         }
         return $updated;

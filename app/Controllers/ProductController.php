@@ -113,8 +113,10 @@ final class ProductController extends Controller
             'short_description' => 'max:500',
         ]);
 
-        if (isset($validated['cover_image']) && $validated['cover_image'] !== ''
-            && !ImagePath::isAllowedCoverOrUrl($validated['cover_image'], ['products', 'uploads'])) {
+        if (
+            isset($validated['cover_image']) && $validated['cover_image'] !== ''
+            && !ImagePath::isAllowedCoverOrUrl($validated['cover_image'], ['products', 'uploads'])
+        ) {
             return $this->error('Validation failed', 422, [
                 'cover_image' => ['Cover image must be an https URL or an uploaded file under /storage/'],
             ]);
@@ -192,8 +194,10 @@ final class ProductController extends Controller
             'short_description' => 'max:500',
         ]);
 
-        if (isset($validated['cover_image']) && $validated['cover_image'] !== ''
-            && !ImagePath::isAllowedCoverOrUrl($validated['cover_image'], ['products', 'uploads'])) {
+        if (
+            isset($validated['cover_image']) && $validated['cover_image'] !== ''
+            && !ImagePath::isAllowedCoverOrUrl($validated['cover_image'], ['products', 'uploads'])
+        ) {
             return $this->error('Validation failed', 422, [
                 'cover_image' => ['Cover image must be an https URL or an uploaded file under /storage/'],
             ]);
