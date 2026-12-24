@@ -7,6 +7,7 @@ namespace App\Controllers;
 use App\Resources\PostResource;
 use App\Role;
 use App\Services\PostService;
+use App\Support\ImagePath;
 use Siro\Core\Controller;
 use Siro\Core\Request;
 use Siro\Core\Response;
@@ -128,6 +129,16 @@ final class PostController extends Controller
 
         $rawBody = $request->all();
         if (isset($rawBody['cover_image'])) {
+            // F1: a cover may only reference an already-uploaded file
+            // under /storage/posts/. Raw paths (.env, the SQLite DB,
+            // public/index.php) must never be persisted — post deletion
+            // used to unlink whatever was stored here.
+            if ($rawBody['cover_image'] !== ''
+                && !ImagePath::isStoredImage($rawBody['cover_image'], 'posts')) {
+                return $this->error('Validation failed', 422, [
+                    'cover_image' => ['Cover image must be an uploaded file under /storage/posts/'],
+                ]);
+            }
             $validated['image'] = $rawBody['cover_image'];
         }
         if (isset($rawBody['category_id']) && is_numeric($rawBody['category_id'])) {
@@ -206,6 +217,12 @@ final class PostController extends Controller
 
         $rawBody = $request->all();
         if (isset($rawBody['cover_image'])) {
+            if ($rawBody['cover_image'] !== ''
+                && !ImagePath::isStoredImage($rawBody['cover_image'], 'posts')) {
+                return $this->error('Validation failed', 422, [
+                    'cover_image' => ['Cover image must be an uploaded file under /storage/posts/'],
+                ]);
+            }
             $validated['image'] = $rawBody['cover_image'];
         }
         if (isset($rawBody['category_id'])) {
