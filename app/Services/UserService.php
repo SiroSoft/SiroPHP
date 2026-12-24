@@ -39,11 +39,14 @@ final class UserService extends AbstractService
             return false;
         }
 
-        $rawVersion = $user['token_version'] ?? 0;
-        $currentVersion = is_numeric($rawVersion) ? (int) $rawVersion : 0;
-        /** @var UserRepository $repo */
-        $repo = $this->repo;
-        $repo->updateWhere('id', $userId, ['token_version' => $currentVersion + 1]);
+        // Atomic bump in SQL: a read-modify-write through the model can
+        // write back the same version it read (stale identity-map copy),
+        // leaving every existing token valid after logout.
+        $table = (new User())->getTable();
+        \Siro\Core\Database::execute(
+            "UPDATE {$table} SET token_version = token_version + 1 WHERE id = ?",
+            [$userId]
+        );
         return true;
     }
 
@@ -68,11 +71,15 @@ final class UserService extends AbstractService
      */
     public function getTokenVersion(int $userId): int
     {
-        $user = $this->repo->findById($userId);
-        if ($user === null) {
+        $table = (new User())->getTable();
+        $row = \Siro\Core\Database::first(
+            "SELECT token_version FROM {$table} WHERE id = ?",
+            [$userId]
+        );
+        if ($row === null) {
             return 1;
         }
-        $tokenVersion = $user['token_version'];
+        $tokenVersion = $row['token_version'] ?? 0;
         $rawVersion = is_numeric($tokenVersion) ? (int) $tokenVersion : 0;
         return $rawVersion > 0 ? $rawVersion : 1;
     }
@@ -226,7 +233,8 @@ final class UserService extends AbstractService
             $updateData['email'] = $email;
         }
 
-        if (isset($data['password'])) {
+        $passwordChanged = isset($data['password']);
+        if ($passwordChanged) {
             $rawPassword = $data['password'];
             /** @var string $rawPassword */
             $updateData['password'] = self::hashPassword($rawPassword);
@@ -237,6 +245,14 @@ final class UserService extends AbstractService
         }
 
         $this->repo->update($id, $updateData);
+
+        if ($passwordChanged) {
+            // A password change must invalidate every existing session,
+            // same as resetPassword(): bump token_version (kills access
+            // tokens) and revoke all refresh tokens.
+            $this->incrementTokenVersion($id);
+            $this->refreshTokenRepo->revokeAllByUserId($id);
+        }
 
         return $this->repo->findById($id);
     }
@@ -308,7 +324,12 @@ final class UserService extends AbstractService
         if (!is_string($existingPassword) || !password_verify($currentPassword, $existingPassword)) {
             return ['success' => false, 'error' => 'Current password is incorrect', 'code' => 400];
         }
-        $this->repo->update($userId, ['password' => password_hash($newPassword, PASSWORD_BCRYPT)]);
+        $this->repo->update($userId, ['password' => self::hashPassword($newPassword)]);
+        // Same revocation contract as resetPassword(): bump
+        // token_version so existing access tokens die, and revoke all
+        // refresh tokens so they cannot mint a fresh pair.
+        $this->incrementTokenVersion($userId);
+        $this->refreshTokenRepo->revokeAllByUserId($userId);
         return ['success' => true, 'code' => 200];
     }
 

@@ -98,6 +98,31 @@ final class RefreshTokenService
             return null;
         }
 
+        // The stored row must belong to the token subject: a row pointing
+        // at another user must never mint tokens for the subject.
+        $storedUserId = $stored['user_id'] ?? 0;
+        if (!is_numeric($storedUserId) || (int) $storedUserId !== $userId) {
+            Logger::security('token.user_mismatch', [
+                'jti' => $jti,
+                'user_id' => $userId,
+                'ip' => $_SERVER['REMOTE_ADDR'] ?? 'unknown',
+            ]);
+            $this->refreshTokenRepo->revokeByJti($jti);
+            return null;
+        }
+
+        // The token version must still be current: logout and password
+        // changes bump it, and a refresh token issued before the bump
+        // must not mint a fresh pair at the new version.
+        $claimVersion = $claims['ver'] ?? 0;
+        $versionStale = !is_numeric($claimVersion)
+            || (int) $claimVersion !== $this->userService->getTokenVersion($userId)
+            || $this->userService->getById($userId) === null;
+        if ($versionStale) {
+            $this->refreshTokenRepo->revokeByJti($jti);
+            return null;
+        }
+
         $this->refreshTokenRepo->revokeByJti($jti);
 
         return $this->createPair($userId);

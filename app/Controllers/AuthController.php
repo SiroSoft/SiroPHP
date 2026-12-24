@@ -246,6 +246,10 @@ final class AuthController
             return Response::error('Unable to revoke token', 500);
         }
 
+        // Bumping token_version alone does not stop a refresh token from
+        // minting a fresh pair at the new version — revoke them all too.
+        $this->refreshTokenService->revokeAllForUser($userId);
+
         return Response::success(null, 'Logout successful. Token revoked.');
     }
 
