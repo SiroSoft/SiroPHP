@@ -15,14 +15,14 @@
         "lightweight",
         "php84"
     ],
-    "version": "1.2.3",
+    "version": "1.2.4",
     "type": "project",
     "license": "MIT",
     "minimum-stability": "stable",
     "prefer-stable": true,
     "require": {
         "php": ">=8.4.1",
-        "sirosoft/core": "^1.6.4",
+        "sirosoft/core": "^1.6.7",
         "ext-pdo": "*",
         "ext-json": "*",
         "ext-mbstring": "*"
