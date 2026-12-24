@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use App\Resources\ProductResource;
+use App\Support\ImagePath;
 use App\Role;
 use App\Services\ProductService;
 use Siro\Core\Controller;
@@ -112,6 +113,15 @@ final class ProductController extends Controller
             'short_description' => 'max:500',
         ]);
 
+        if (
+            isset($validated['cover_image']) && $validated['cover_image'] !== ''
+            && !ImagePath::isAllowedCoverOrUrl($validated['cover_image'], ['products', 'uploads'])
+        ) {
+            return $this->error('Validation failed', 422, [
+                'cover_image' => ['Cover image must be an https URL or an uploaded file under /storage/'],
+            ]);
+        }
+
         $rawBody = $request->all();
         if (isset($rawBody['is_active'])) {
             $validated['status'] = $rawBody['is_active'] ? 'active' : 'inactive';
@@ -183,6 +193,15 @@ final class ProductController extends Controller
             'cover_image' => 'max:2048',
             'short_description' => 'max:500',
         ]);
+
+        if (
+            isset($validated['cover_image']) && $validated['cover_image'] !== ''
+            && !ImagePath::isAllowedCoverOrUrl($validated['cover_image'], ['products', 'uploads'])
+        ) {
+            return $this->error('Validation failed', 422, [
+                'cover_image' => ['Cover image must be an https URL or an uploaded file under /storage/'],
+            ]);
+        }
 
         $rawBody = $request->all();
         if (isset($rawBody['is_active'])) {

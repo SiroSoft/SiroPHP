@@ -136,7 +136,8 @@ final class PostControllerMutationTest extends TestCase
             'body' => 'Full post body with enough characters for validation.',
             'locale' => 'en',
             'status' => 'draft',
-            'cover_image' => 'https://example.com/cover.jpg',
+            // F1: cover_image must be an uploaded /storage/posts/ file;
+            // external URLs are rejected (PostCoverSecurityF1Test).
             'category_id' => 1,
             'excerpt' => 'An excerpt',
         ], $this->auth())->assertCreated();

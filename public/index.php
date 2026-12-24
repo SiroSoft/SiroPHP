@@ -6,6 +6,7 @@ use Siro\Core\App;
 use Siro\Core\Router;
 
 define('BASE_PATH', dirname(__DIR__));
+define('SIRO_BASE_PATH', BASE_PATH);
 
 require BASE_PATH . '/vendor/autoload.php';
 

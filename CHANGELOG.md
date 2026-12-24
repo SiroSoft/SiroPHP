@@ -1,5 +1,10 @@
 # Changelog — SiroPHP Skeleton
 
+## Unreleased
+
+### Security
+- **F1 — arbitrary file deletion via post `cover_image` (fixed):** `POST`/`PUT /api/posts` persisted a raw `cover_image` string and post deletion unlinked it through unbooted core Storage (CWD-relative), allowing deletion of `.env`, `storage/app/database.sqlite` or `public/index.php`. `cover_image` now only accepts an already-uploaded file under `/storage/posts/` (422 otherwise, including external URLs); post delete/update only unlink whitelisted uploads under `storage/public/posts`, poisoned legacy rows delete the row only (204, never 500). Product `cover_image` and user `avatar` accept an https URL or a whitelisted `/storage/` upload only. Entrypoints define `SIRO_BASE_PATH`; `.env.example` sets `STORAGE_PATH=storage/app/uploads`, separate from the SQLite database. Regression matrix: `PostCoverSecurityF1Test`.
+
 ## v1.2.3 (2026-12-24)
 
 Security patch release (audit 2026-12-24, findings F2 + F3). No breaking

@@ -6,6 +6,7 @@ declare(strict_types=1);
 use Siro\Core\Console;
 
 define('BASE_PATH', __DIR__);
+define('SIRO_BASE_PATH', BASE_PATH);
 
 require BASE_PATH . '/vendor/autoload.php';
 

@@ -5,8 +5,9 @@ declare(strict_types=1);
 namespace App\Services;
 
 use App\Repositories\PostRepository;
+use App\Support\ImagePath;
 use Siro\Core\Lang;
-use Siro\Core\Storage;
+use Siro\Core\Logger;
 
 /**
  * Post business logic layer.
@@ -63,12 +64,52 @@ final class PostService extends AbstractService
         if ($uploadedFile !== null) {
             /** @var \Siro\Core\UploadedFile $uploadedFile */
             $data['image'] = $uploadedFile->store('posts');
+        } elseif (ImagePath::isStoredImage($validated['image'] ?? null, 'posts')) {
+            // Pre-uploaded cover referenced by path (validated again here
+            // so no caller can persist an arbitrary path — F1).
+            $data['image'] = $validated['image'];
         }
 
         return $this->repo->store($data);
     }
 
-    /** Delete a post and its associated image. Returns true if deleted. */
+    /**
+     * Update a post; when the cover changes, remove the old file — but
+     * only if it is a whitelisted upload under storage/public/posts.
+     *
+     * @param array<string, mixed> $data
+     */
+    public function update(int $id, array $data): ?\Siro\Core\Model
+    {
+        if (
+            array_key_exists('image', $data) && $data['image'] !== ''
+            && !ImagePath::isStoredImage($data['image'], 'posts')
+        ) {
+            unset($data['image']); // never persist an arbitrary path (F1)
+        }
+        $existing = $this->repo->findById($id);
+        // Copy the scalar now: the repository may return the same model
+        // instance update() then mutates in place.
+        $old = $existing?->toArray()['image'] ?? null;
+        $updated = $this->repo->update($id, $data);
+        if (
+            $updated !== null && array_key_exists('image', $data)
+            && is_string($old) && $old !== $data['image']
+        ) {
+            self::deleteCoverFile($old);
+        }
+        return $updated;
+    }
+
+    /**
+     * Delete a post and its associated image. Returns true if deleted.
+     *
+     * The stored image value is untrusted (legacy rows may hold poisoned
+     * paths such as ".env" or "storage/app/database.sqlite" — F1): only
+     * a whitelisted /storage/posts/ upload is unlinked, everything else
+     * is skipped, and a file-cleanup failure never blocks row deletion
+     * or surfaces as a 500.
+     */
     public function delete(int $id): bool
     {
         $post = $this->repo->findById($id);
@@ -76,15 +117,26 @@ final class PostService extends AbstractService
         if ($post === null) {
             return false;
         }
-
-        $postData = $post->toArray();
-        $image = $postData['image'] ?? '';
-        /** @var string $image */
-        if ($image !== '') {
-            Storage::delete($image);
+        $image = $post->toArray()['image'] ?? null;
+        if (is_string($image) && $image !== '') {
+            self::deleteCoverFile($image);
         }
-
         return $this->repo->destroy($id);
+    }
+
+    private static function deleteCoverFile(string $image): void
+    {
+        $path = ImagePath::resolveStoredImage($image, 'posts');
+        if ($path === null) {
+            return; // not a managed upload — never unlink it
+        }
+        try {
+            if (is_file($path) || is_link($path)) {
+                unlink($path);
+            }
+        } catch (\Throwable $e) {
+            Logger::error('Post cover cleanup failed: ' . $e->getMessage());
+        }
     }
 
     /** Get localized "not found" message. */
