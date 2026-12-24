@@ -115,10 +115,10 @@ final class RefreshTokenService
         // changes bump it, and a refresh token issued before the bump
         // must not mint a fresh pair at the new version.
         $claimVersion = $claims['ver'] ?? 0;
-        if (!is_numeric($claimVersion)
+        $versionStale = !is_numeric($claimVersion)
             || (int) $claimVersion !== $this->userService->getTokenVersion($userId)
-            || $this->userService->getById($userId) === null
-        ) {
+            || $this->userService->getById($userId) === null;
+        if ($versionStale) {
             $this->refreshTokenRepo->revokeByJti($jti);
             return null;
         }
