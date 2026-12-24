@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9c45f136cc4819d775efbecc0db2df20",
+    "content-hash": "4ee9a8a77e0c3a01f99c47d409c6f908",
     "packages": [
         {
             "name": "sirosoft/core",
-            "version": "v1.6.4",
+            "version": "v1.6.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/SiroSoft/siro-core.git",
-                "reference": "817a810f50e887f6134bd6dcd3b0a8f76b0989b6"
+                "reference": "70998b1622859951577aa63a69749788d58dee0a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/SiroSoft/siro-core/zipball/817a810f50e887f6134bd6dcd3b0a8f76b0989b6",
-                "reference": "817a810f50e887f6134bd6dcd3b0a8f76b0989b6",
+                "url": "https://api.github.com/repos/SiroSoft/siro-core/zipball/70998b1622859951577aa63a69749788d58dee0a",
+                "reference": "70998b1622859951577aa63a69749788d58dee0a",
                 "shasum": ""
             },
             "require": {
@@ -74,8 +74,7 @@
                 "issues": "https://github.com/SiroSoft/siro-core/issues",
                 "source": "https://github.com/SiroSoft/siro-core"
             },
-            "time": "2026-12-05T02:09:11+00:00",
-            "published-time": "2026-12-05T02:44:21+00:00"
+            "time": "2026-12-24T08:43:33+00:00"
         }
     ],
     "packages-dev": [
@@ -377,8 +376,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-19T10:31:11+00:00",
-            "published-time": "2026-11-19T10:31:27+00:00"
+            "time": "2026-11-19T10:31:11+00:00"
         },
         {
             "name": "phpunit/php-code-coverage",
@@ -2011,7 +2009,7 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {},
+    "stability-flags": [],
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
@@ -2020,6 +2018,6 @@
         "ext-json": "*",
         "ext-mbstring": "*"
     },
-    "platform-dev": {},
-    "plugin-api-version": "2.11.0"
+    "platform-dev": [],
+    "plugin-api-version": "2.6.0"
 }
