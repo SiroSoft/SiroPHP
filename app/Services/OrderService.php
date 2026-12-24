@@ -44,6 +44,10 @@ final class OrderService extends AbstractService
      * Create a new order. Items array is JSON-encoded for storage.
      * Maximum 50 items per order.
      *
+     * Items must already be server-priced snapshots (price taken from
+     * products.price by the controller) — this layer never trusts or
+     * re-derives a client-supplied price.
+     *
      * @param array<string, mixed> $validated Validated order data including 'items' array
      * @return \Siro\Core\Model Created order model
      * @throws \InvalidArgumentException If more than 50 items
