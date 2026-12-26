@@ -1,8 +1,8 @@
 ---
-title: F IL E U PL OA D
-description: SiroPHP F IL E U PL OA D reference
+title: File Upload
+description: SiroPHP File Upload reference
 sidebar_position: 7
-sidebar_label: F IL E U PL OA D
+sidebar_label: File Upload
 ---
 
 # File Upload Guide
@@ -87,7 +87,7 @@ Files are stored under `storage/app/`:
 
 ```env
 STORAGE_DRIVER=local
-STORAGE_PATH=storage/app
+STORAGE_PATH=storage/app/uploads
 ```
 
 ```bash

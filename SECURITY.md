@@ -1,234 +1,72 @@
 # Security Policy
 
-## Supported Versions
-
-| Version | Supported          |
-| ------- | ------------------ |
-| 0.40.x  | :white_check_mark: |
-| 0.35.x  | :white_check_mark: (security fixes only) |
-| < 0.35  | :x:                |
-
----
-
-## Reporting a Vulnerability
-
-We take security vulnerabilities seriously. If you discover a security issue, please report it responsibly.
-
-### How to Report
-
-**Email:** security@sirosoft.com  
-**PGP Key:** Available on request  
-**Response Time:** Within 48 hours
-
-### What to Include
-
-1. **Description** of the vulnerability
-2. **Steps to reproduce** the issue
-3. **Potential impact** assessment
-4. **Suggested fix** (if you have one)
-5. **Your contact information** for follow-up
-
-### What NOT to Do
-
-- ❌ Do NOT open public GitHub issues
-- ❌ Do NOT post on social media
-- ❌ Do NOT exploit the vulnerability beyond testing
-- ❌ Do NOT disclose before coordinated release
-
----
-
-## Disclosure Process
-
-1. **Report received** - We acknowledge within 48 hours
-2. **Investigation** - We verify and assess severity
-3. **Fix development** - We create patch privately
-4. **Testing** - We test fix thoroughly
-5. **Coordinated disclosure** - We agree on release date
-6. **Public announcement** - We publish advisory
-7. **Patch release** - We release fixed version
-
-### Timeline
-
-- **Acknowledgment**: Within 48 hours
-- **Initial assessment**: Within 1 week
-- **Fix development**: 1-4 weeks (depends on complexity)
-- **Public disclosure**: After patch available
-- **Total process**: Typically 2-6 weeks
-
----
-
-## Severity Levels
-
-### Critical
-- Remote code execution
-- SQL injection with data exfiltration
-- Authentication bypass
-- Complete system compromise
-
-**Response**: Immediate action, emergency patch within 7 days
-
-### High
-- Cross-site scripting (XSS) with session hijacking
-- Privilege escalation
-- Sensitive data exposure
-- CSRF with critical actions
-
-**Response**: Priority fix in next release (within 2 weeks)
-
-### Medium
-- Information disclosure (non-sensitive)
-- Rate limiting bypass
-- Session fixation
-- Open redirect
-
-**Response**: Fix in scheduled release (within 1 month)
-
-### Low
-- Minor information leakage
-- Missing security headers
-- Verbose error messages
-- Non-critical configuration issues
-
-**Response**: Fix in future release (within 3 months)
-
----
-
-## Bug Bounty Program
-
-Currently, we do not offer monetary rewards for bug reports. However, we provide:
-
-- ✅ Public recognition in security advisories
-- ✅ Hall of Fame listing
-- ✅ swag for significant findings
-- ✅ Professional reference upon request
-
----
-
-## Security Advisories
-
-All security advisories are published at:
-https://github.com/SiroSoft/siro-core/security/advisories
-
-### Recent Advisories
-
-**2026-05-01**: File Download Security Fix
-- **Severity**: High
-- **Affected**: v0.12.0 - v0.12.9
-- **Fixed in**: v0.13.0
-- **CVE**: CVE-2026-XXXX
-
-**2026-04-15**: JWT JTI Consistency Issue
-- **Severity**: Medium
-- **Affected**: v0.10.0 - v0.12.9
-- **Fixed in**: v0.13.0
-- **CVE**: CVE-2026-YYYY
-
----
-
-## Best Practices for Users
-
-### Keep Updated
-
-```bash
-# Always use latest stable version
-composer update sirosoft/core
-
-# Check for security updates
-composer audit
-```
-
-### Secure Configuration
-
-```env
-# Use strong secrets
-JWT_SECRET=minimum-32-character-random-string
-APP_KEY=base64:generated-by-php-siro-key-generate
-
-# Disable debug in production
-APP_DEBUG=false
-
-# Set proper environment
-APP_ENV=production
-```
-
-### Enable Security Features
-
-```php
-// Add CSRF protection
-Route::post('/api/data', [Controller::class, 'store'])
-    ->middleware([CsrfMiddleware::class]);
-
-// Enable rate limiting
-Route::post('/auth/login', [AuthController::class, 'login'])
-    ->throttle(5, 1);
-
-// Use HTTPS only
-// Configure in web server (Nginx/Apache)
-```
-
-### Monitor for Issues
-
-```bash
-# Check slow requests
-php siro slow
-
-# View error logs
-tail -f storage/logs/main/error.log
-
-# Monitor trace logs
-php siro log:trace --status=500
-```
-
----
-
-## Security Features Overview
-
-### Built-in Protections
-
-✅ **SQL Injection Prevention** - PDO prepared statements  
-✅ **XSS Protection** - Automatic output encoding  
-✅ **CSRF Protection** - Token-based middleware  
-✅ **Rate Limiting** - Per-route throttling  
-✅ **Mass Assignment Protection** - Explicit $fillable required  
-✅ **Password Hashing** - Bcrypt with configurable cost  
-✅ **Credential Sanitization** - Auto-redact in logs  
-✅ **JWT Security** - Token versioning and rotation  
-✅ **Security Headers** - Auto-added to responses  
-✅ **File Upload Validation** - Type and size checks  
-
-### Additional Recommendations
-
-1. **Use HTTPS** - Always in production
-2. **Enable WAF** - Web Application Firewall
-3. **Regular backups** - Database and files
-4. **Monitor logs** - Set up alerts
-5. **Update dependencies** - Regular composer updates
-6. **Restrict file permissions** - Principle of least privilege
-7. **Use environment variables** - Never hardcode secrets
-8. **Implement audit logging** - Track sensitive actions
-
----
-
-## Contact
-
-**Security Team:** security@sirosoft.com  
-**General Inquiries:** support@sirosoft.com  
-**GitHub:** https://github.com/SiroSoft/siro-core
-
-For urgent security issues, email is preferred over public channels.
-
----
-
-## Acknowledgments
-
-We thank all security researchers who responsibly disclose vulnerabilities:
-
-- [Researcher Name] - SQL injection discovery (2026-04)
-- [Researcher Name] - XSS vulnerability report (2026-03)
-- [Researcher Name] - Authentication bypass finding (2026-02)
-
-Your contributions help keep SiroPHP secure for everyone!
-
----
-
-*Last updated: May 11, 2026*
+Last updated: 2026-12-26. This policy covers the SiroPHP application
+skeleton (`sirosoft/api`). The framework core (`sirosoft/core`) has its
+own policy in
+[siro-core/SECURITY.md](https://github.com/SiroSoft/siro-core/blob/main/SECURITY.md);
+report core issues there, skeleton issues here — either route reaches
+the same maintainer.
+
+## Supported versions
+
+| Version | Supported |
+| ------- | --------- |
+| 1.2.x   | ✅ (latest line; security fixes land here first) |
+| < 1.2   | ❌ — upgrade to the latest 1.2.x release first |
+
+Only the latest minor line receives security fixes. If you are on an
+older line, upgrade to the latest 1.2.x release first; if the issue
+still reproduces there, report it.
+
+## Reporting a vulnerability
+
+Please report privately — do not open a public issue for a suspected
+vulnerability.
+
+1. **Preferred:** GitHub private vulnerability reporting on this
+   repository (Security tab → "Report a vulnerability"). It is enabled.
+2. **Email:** info@sirophp.com with subject `[security] <short summary>`.
+
+Include: affected version, a minimal reproduction (route/code/config),
+the impact you observed, and any suggested fix. Please do not exploit
+the vulnerability beyond what is needed to demonstrate it, and do not
+access or modify other people's data.
+
+## What to expect
+
+- Acknowledgement within **3 business days**.
+- An initial severity assessment after triage; we will tell you whether
+  we accept the report and the target fix window.
+- Coordinated disclosure: we agree on a disclosure date with you,
+  publish the fix in a patch release, and credit you in the advisory
+  and the Hall of Fame below unless you ask not to be named.
+- There is currently **no paid bug-bounty program** and no swag.
+  Recognition is credit in the advisory, the changelog, and this
+  Hall of Fame.
+
+Target fix windows after a report is accepted (best effort, severity is
+assessed during triage): Critical (RCE, auth bypass, SQL injection with
+data exfiltration) — emergency patch, target 7 days; High — target
+14 days; Medium/Low — next scheduled release. If we cannot meet a
+window we will say so and explain why rather than going silent.
+
+## Known limitations (honest status)
+
+- No independent third-party penetration test has been run recently.
+  Do not describe SiroPHP as penetration-tested or ASVS-certified.
+- The in-core `Ai/` track is **EXPERIMENTAL**; its Gemini and Anthropic
+  provider integrations have not been live-verified and have not had a
+  dedicated security review. Treat AI-generated output as untrusted
+  input.
+- Debug/trace features are for development and controlled diagnostics.
+  Keep `APP_DEBUG=false` in production.
+
+## Hall of Fame
+
+Security researchers who responsibly disclosed vulnerabilities in
+SiroPHP:
+
+- **Ahmad Alanazi (0x4161)** — 2026-12-24: arbitrary file deletion via
+  post `cover_image`, refresh tokens surviving logout/password change,
+  and client-priced order totals. Fixed in skeleton v1.2.4 / core
+  v1.6.7 the same day. Thank you.

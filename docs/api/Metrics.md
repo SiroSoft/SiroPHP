@@ -1,8 +1,8 @@
 ---
-title: M et ri cs
-description: SiroPHP M et ri cs reference
+title: Metrics
+description: SiroPHP Metrics reference
 sidebar_position: 16
-sidebar_label: M et ri cs
+sidebar_label: Metrics
 ---
 
 # Metrics API Reference

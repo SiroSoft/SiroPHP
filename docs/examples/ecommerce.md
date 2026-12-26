@@ -1,8 +1,8 @@
 ---
-title: e co mm er ce
-description: SiroPHP e co mm er ce reference
+title: E-Commerce
+description: SiroPHP E-Commerce reference
 sidebar_position: 2
-sidebar_label: e co mm er ce
+sidebar_label: E-Commerce
 ---
 
 # E-Commerce API Example

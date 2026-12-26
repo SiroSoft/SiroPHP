@@ -1,8 +1,8 @@
 ---
-title: K NO WN I SS UE S
-description: SiroPHP K NO WN I SS UE S reference
+title: Known Issues
+description: SiroPHP Known Issues reference
 sidebar_position: 3
-sidebar_label: K NO WN I SS UE S
+sidebar_label: Known Issues
 ---
 
 # Known Issues & Limitations

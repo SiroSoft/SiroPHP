@@ -1,8 +1,8 @@
 ---
-title: E ve nt s
-description: SiroPHP E ve nt s reference
+title: Events
+description: SiroPHP Events reference
 sidebar_position: 8
-sidebar_label: E ve nt s
+sidebar_label: Events
 ---
 
 # Events API Reference

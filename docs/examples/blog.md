@@ -1,8 +1,8 @@
 ---
-title: b lo g
-description: SiroPHP b lo g reference
+title: Blog
+description: SiroPHP Blog reference
 sidebar_position: 1
-sidebar_label: b lo g
+sidebar_label: Blog
 ---
 
 # Blog API Example

@@ -1,8 +1,8 @@
 ---
-title: M od el
-description: SiroPHP M od el reference
+title: Model
+description: SiroPHP Model reference
 sidebar_position: 18
-sidebar_label: M od el
+sidebar_label: Model
 ---
 
 # Model API Reference

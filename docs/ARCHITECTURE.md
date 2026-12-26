@@ -1,8 +1,8 @@
 ---
-title: A RC HI TE CT UR E
-description: SiroPHP A RC HI TE CT UR E reference
+title: Architecture
+description: SiroPHP Architecture reference
 sidebar_position: 1
-sidebar_label: A RC HI TE CT UR E
+sidebar_label: Architecture
 ---
 
 # Architecture Decision Records (ADR)

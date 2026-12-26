@@ -1,8 +1,8 @@
 ---
-title: i nd ex
-description: SiroPHP i nd ex reference
+title: Examples
+description: SiroPHP Examples reference
 sidebar_position: 0
-sidebar_label: Overview
+sidebar_label: Examples
 ---
 
 # Examples

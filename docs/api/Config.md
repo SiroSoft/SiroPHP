@@ -1,8 +1,8 @@
 ---
-title: C on fi g
-description: SiroPHP C on fi g reference
+title: Config
+description: SiroPHP Config reference
 sidebar_position: 3
-sidebar_label: C on fi g
+sidebar_label: Config
 ---
 
 # Config API Reference

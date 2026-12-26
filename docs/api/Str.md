@@ -1,8 +1,8 @@
 ---
-title: S tr
-description: SiroPHP S tr reference
+title: Str
+description: SiroPHP Str reference
 sidebar_position: 30
-sidebar_label: S tr
+sidebar_label: Str
 ---
 
 # Str API Reference

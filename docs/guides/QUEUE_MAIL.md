@@ -1,8 +1,8 @@
 ---
-title: Q UE UE M AI L
-description: SiroPHP Q UE UE M AI L reference
+title: Queue & Mail
+description: SiroPHP Queue & Mail reference
 sidebar_position: 10
-sidebar_label: Q UE UE M AI L
+sidebar_label: Queue & Mail
 ---
 
 # Queue & Mail Guide

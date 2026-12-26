@@ -1,8 +1,8 @@
 ---
-title: S to ra ge
-description: SiroPHP S to ra ge reference
+title: Storage
+description: SiroPHP Storage reference
 sidebar_position: 29
-sidebar_label: S to ra ge
+sidebar_label: Storage
 ---
 
 # Storage API Reference
@@ -21,7 +21,7 @@ use Siro\Core\Storage;
 
 ```env
 STORAGE_DRIVER=local          # local, s3
-STORAGE_PATH=storage/app
+STORAGE_PATH=storage/app/uploads
 
 # S3 (optional)
 AWS_KEY=your-key

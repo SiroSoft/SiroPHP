@@ -1,8 +1,8 @@
 ---
-title: L an g
-description: SiroPHP L an g reference
+title: Lang
+description: SiroPHP Lang reference
 sidebar_position: 13
-sidebar_label: L an g
+sidebar_label: Lang
 ---
 
 # Lang API Reference

@@ -1,8 +1,8 @@
 ---
-title: C on so le
-description: SiroPHP C on so le reference
+title: Console
+description: SiroPHP Console reference
 sidebar_position: 4
-sidebar_label: C on so le
+sidebar_label: Console
 ---
 
 # Console & Custom Commands Reference

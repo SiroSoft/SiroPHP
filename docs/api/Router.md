@@ -1,8 +1,8 @@
 ---
-title: R ou te r
-description: SiroPHP R ou te r reference
+title: Router
+description: SiroPHP Router reference
 sidebar_position: 25
-sidebar_label: R ou te r
+sidebar_label: Router
 ---
 
 # Router API Reference

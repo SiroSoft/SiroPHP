@@ -1,8 +1,8 @@
 ---
-title: C on ta in er
-description: SiroPHP C on ta in er reference
+title: Container
+description: SiroPHP Container reference
 sidebar_position: 5
-sidebar_label: C on ta in er
+sidebar_label: Container
 ---
 
 # Container API Reference

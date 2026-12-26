@@ -1,8 +1,8 @@
 ---
-title: B EN CH MA RK
-description: SiroPHP B EN CH MA RK reference
+title: Benchmark
+description: SiroPHP Benchmark reference
 sidebar_position: 2
-sidebar_label: B EN CH MA RK
+sidebar_label: Benchmark
 ---
 
 # Performance Benchmarks

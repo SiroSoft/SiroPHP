@@ -1,8 +1,8 @@
 ---
-title: S es si on
-description: SiroPHP S es si on reference
+title: Session
+description: SiroPHP Session reference
 sidebar_position: 27
-sidebar_label: S es si on
+sidebar_label: Session
 ---
 
 # Session API Reference

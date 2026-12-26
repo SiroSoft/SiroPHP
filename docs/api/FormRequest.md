@@ -1,8 +1,8 @@
 ---
-title: F or mR eq ue st
-description: SiroPHP F or mR eq ue st reference
+title: FormRequest
+description: SiroPHP FormRequest reference
 sidebar_position: 9
-sidebar_label: F or mR eq ue st
+sidebar_label: FormRequest
 ---
 
 # FormRequest API Reference

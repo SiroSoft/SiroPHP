@@ -1,8 +1,8 @@
 ---
-title: W OR KF LO W
-description: SiroPHP W OR KF LO W reference
+title: Workflow
+description: SiroPHP Workflow reference
 sidebar_position: 8
-sidebar_label: W OR KF LO W
+sidebar_label: Workflow
 ---
 
 # Developer Workflow

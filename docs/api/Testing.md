@@ -1,8 +1,8 @@
 ---
-title: T es ti ng
-description: SiroPHP T es ti ng reference
+title: Testing
+description: SiroPHP Testing reference
 sidebar_position: 31
-sidebar_label: T es ti ng
+sidebar_label: Testing
 ---
 
 # Testing API Reference

@@ -1,8 +1,8 @@
 ---
-title: R EL EA SE N OT ES
-description: SiroPHP R EL EA SE N OT ES reference
+title: Release Notes
+description: SiroPHP Release Notes reference
 sidebar_position: 6
-sidebar_label: R EL EA SE N OT ES
+sidebar_label: Release Notes
 ---
 
 # Release Notes

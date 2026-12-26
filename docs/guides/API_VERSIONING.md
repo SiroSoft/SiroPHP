@@ -1,8 +1,8 @@
 ---
-title: A PI V ER SI ON IN G
-description: SiroPHP A PI V ER SI ON IN G reference
+title: API Versioning
+description: SiroPHP API Versioning reference
 sidebar_position: 1
-sidebar_label: A PI V ER SI ON IN G
+sidebar_label: API Versioning
 ---
 
 # API Versioning Guide

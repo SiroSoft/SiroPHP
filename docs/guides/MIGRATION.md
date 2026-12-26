@@ -1,8 +1,8 @@
 ---
-title: M IG RA TI ON
-description: SiroPHP M IG RA TI ON reference
+title: Migration
+description: SiroPHP Migration reference
 sidebar_position: 9
-sidebar_label: M IG RA TI ON
+sidebar_label: Migration
 ---
 
 # Migration Guide

@@ -1,8 +1,8 @@
 ---
-title: Q ue ue
-description: SiroPHP Q ue ue reference
+title: Queue
+description: SiroPHP Queue reference
 sidebar_position: 21
-sidebar_label: Q ue ue
+sidebar_label: Queue
 ---
 
 # Queue API Reference
