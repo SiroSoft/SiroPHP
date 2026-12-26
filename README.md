@@ -15,7 +15,7 @@
 [![Packagist](https://img.shields.io/packagist/v/sirosoft/api)](https://packagist.org/packages/sirosoft/api)
 [![Coverage](https://img.shields.io/badge/coverage-80%25%20%2B-brightgreen)](coverage/)
 
-<p>Boot <strong>~0.5 ms</strong> · dispatch <strong>~361K ops/sec</strong> · <strong>1</strong> runtime dependency (sirosoft/core) · <strong>105</strong> CLI commands</p>
+<p>Boot <strong>~0.5 ms</strong> · in-process dispatch <strong>~361K ops/sec</strong> (microbenchmark, not HTTP throughput) · <strong>1</strong> runtime dependency (sirosoft/core) · <strong>105</strong> CLI commands</p>
 
 </div>
 
@@ -178,8 +178,8 @@ Caveats, because you should not trust a benchmark without them: `php -S` server,
 
 Not a toy demo — two production systems run on this framework:
 
-- **[SiroCommerce](https://ecommerce.sirophp.com/)** — e-commerce platform with a 62-plugin catalog, storefront + admin. Community edition: [SiroCommerce-Community](https://github.com/SiroSoft/SiroCommerce-Community).
-- **[SiroERP-Lite](https://erp-lite.sirophp.com/)** — ERP for SMEs (inventory, orders, accounting), landing in 4 languages, hardened through repeated UAT rounds.
+- **[SiroCommerce](https://sirocommerce.sirosoft.net/)** — e-commerce platform with a 62-plugin catalog, storefront + admin. Community edition: [SiroCommerce-Community](https://github.com/SiroSoft/SiroCommerce-Community).
+- **[SiroERP-Lite](https://erp-lite.sirosoft.net/)** — ERP for SMEs (inventory, orders, accounting), landing in 4 languages, hardened through repeated UAT rounds.
 
 Admin frontends: [Siro Admin Next](https://github.com/SiroSoft/siro-admin-next) (Next.js) · Siro Admin Nuxt (Vue).
 
@@ -207,13 +207,13 @@ my-api/
 
 | Gate | Result | | Metric | |
 |------|--------|--|--------|---|
-| Core unit/integration | **23,357 — 0 failures** (core v1.6.5 release gate) | | Cold boot (Linux) | **~0.5 ms** (benchmark.php) |
+| Core unit/integration | **23,357 — 0 failures** (last measured at the core v1.6.5 release gate; core is now v1.6.7, not re-measured for this README) | | Cold boot (Linux) | **~0.5 ms** (benchmark.php) |
 | App tests | **771 — 0 failures** (skeleton v1.2.2, verified 2026-12-11) | | Cold boot (Win) | **~2.4 ms** (measured) |
-| Fuzz tests | **17,981 — 0 failures** | | Route dispatch | **~361K ops/sec** |
-| DAST security | **157 — 0 failures** | | Memory baseline | **~4 MB** |
-| PHPStan | **Level Max — 0 errors** | | Full-stack | **~404K ops/sec** |
+| Fuzz tests | **17,981 — 0 failures** (last measured; not re-run for core v1.6.7) | | Route dispatch | **~361K ops/sec** (in-process microbenchmark, not HTTP throughput) |
+| DAST security | **157 — 0 failures** (last measured; not re-run for core v1.6.7) | | Memory baseline | **~4 MB** |
+| PHPStan | **Level Max — 0 errors** | | Full-stack | **~404K ops/sec** (in-process microbenchmark, not HTTP throughput) |
 | Composer audit | **0 vulnerabilities** | | | |
-| Mutation testing | **MSI 83%** (measured 2026-11-27 vs core v1.5.0; not re-measured vs v1.6.4) | | Line coverage | **80%+** (measured 2026-11-27 vs core v1.5.0; not re-measured vs v1.6.4) |
+| Mutation testing | **MSI 83%** (measured 2026-11-27 vs core v1.5.0; not re-measured vs core v1.6.7) | | Line coverage | **80%+** (measured 2026-11-27 vs core v1.5.0; not re-measured vs core v1.6.7) |
 
 ---
 
