@@ -67,6 +67,11 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+    env:
+      # `secrets` is not an available context in step `if:` conditions;
+      # referencing it there invalidates the whole workflow file
+      # (failure with 0 jobs). Route it through env instead.
+      KUBECONFIG_SECRET: ${{ secrets.KUBECONFIG }}
     steps:
       - uses: actions/checkout@v4
 
@@ -81,11 +86,10 @@ jobs:
           version: v1.29.0
 
       - name: Configure kubeconfig
+        if: env.KUBECONFIG_SECRET != ''
         run: |
           mkdir -p $HOME/.kube
-          echo "${{ secrets.KUBECONFIG }}" | base64 -d > $HOME/.kube/config 2>/dev/null || true
-        env:
-          KUBECONFIG: ${{ secrets.KUBECONFIG }}
+          echo "$KUBECONFIG_SECRET" | base64 -d > $HOME/.kube/config
 
       - name: Determine image tag
         id: img
@@ -99,9 +103,9 @@ jobs:
       # Real clusters only: PRs and environments without KUBECONFIG skip
       # instead of failing against localhost.
       - name: Deploy with Helm upgrade
-        if: ${{ github.event_name != 'pull_request' && secrets.KUBECONFIG != '' }}
+        if: github.event_name != 'pull_request' && env.KUBECONFIG_SECRET != ''
         run: |
-          helm upgrade --install siro-api ./helm/siro-api \
+          helm upgrade --install siro-api ./deploy/helm/siro-api \
             --namespace siro-system \
             --create-namespace \
             --set image.tag=${{ steps.img.outputs.tag }} \
@@ -112,4 +116,4 @@ jobs:
             --wait \
             --timeout 5m
         env:
-          KUBECONFIG: $HOME/.kube/config
+          KUBECONFIG: /home/runner/.kube/config

@@ -24,7 +24,12 @@ jobs:
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4
         with:
-          languages: php
+          # CodeQL has no PHP extractor ("Did not recognize the
+          # following languages: php" — every run failed at init).
+          # Scan the Actions workflows, which CodeQL does support;
+          # PHP is gated by PHPStan level max + the SAST linter
+          # (ci.yml / test.yml), not by CodeQL.
+          languages: actions
           queries: +security-and-quality
 
       - name: Autobuild
@@ -33,4 +38,4 @@ jobs:
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v4
         with:
-          category: "/language:php"
+          category: "/language:actions"

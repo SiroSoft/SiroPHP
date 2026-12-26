@@ -1,6 +1,6 @@
 FROM composer:2 AS composer
 
-FROM dunglas/frankenphp:1-php8.2
+FROM dunglas/frankenphp:1-php8.4
 
 # Install PHP extensions (zip + unzip required for composer to extract
 # package dist archives during install).
