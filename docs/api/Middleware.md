@@ -1,8 +1,8 @@
 ---
-title: M id dl ew ar e
-description: SiroPHP M id dl ew ar e reference
+title: Middleware
+description: SiroPHP Middleware reference
 sidebar_position: 17
-sidebar_label: M id dl ew ar e
+sidebar_label: Middleware
 ---
 
 # Middleware API Reference

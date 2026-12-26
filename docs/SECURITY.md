@@ -1,8 +1,8 @@
 ---
-title: S EC UR IT Y
-description: SiroPHP S EC UR IT Y reference
+title: Security
+description: SiroPHP Security reference
 sidebar_position: 7
-sidebar_label: S EC UR IT Y
+sidebar_label: Security
 ---
 
 # Security Guide
@@ -582,9 +582,12 @@ php siro api:test GET /api/users --cors
 
 If you discover a security vulnerability, please report it responsibly:
 
-**Email:** security@sirosoft.com  
-**PGP Key:** Available on request  
-**Response Time:** Within 48 hours
+**Preferred:** GitHub private vulnerability reporting on this repository
+(Security tab → "Report a vulnerability")
+
+**Email:** info@sirophp.com with subject `[security] <short summary>`
+
+**Response Time:** Acknowledgement within 3 business days
 
 **Do NOT:**
 - Open public GitHub issues

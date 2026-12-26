@@ -1,8 +1,8 @@
 ---
-title: L og ge r
-description: SiroPHP L og ge r reference
+title: Logger
+description: SiroPHP Logger reference
 sidebar_position: 14
-sidebar_label: L og ge r
+sidebar_label: Logger
 ---
 
 # Logger API Reference

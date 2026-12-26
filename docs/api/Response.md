@@ -1,8 +1,8 @@
 ---
-title: R es po ns e
-description: SiroPHP R es po ns e reference
+title: Response
+description: SiroPHP Response reference
 sidebar_position: 24
-sidebar_label: R es po ns e
+sidebar_label: Response
 ---
 
 # Response API Reference

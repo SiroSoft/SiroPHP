@@ -1,8 +1,8 @@
 ---
-title: O bs er ve rs
-description: SiroPHP O bs er ve rs reference
+title: Observers
+description: SiroPHP Observers reference
 sidebar_position: 19
-sidebar_label: O bs er ve rs
+sidebar_label: Observers
 ---
 
 # Observers API Reference

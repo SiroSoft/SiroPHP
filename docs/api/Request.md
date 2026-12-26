@@ -1,8 +1,8 @@
 ---
-title: R eq ue st
-description: SiroPHP R eq ue st reference
+title: Request
+description: SiroPHP Request reference
 sidebar_position: 22
-sidebar_label: R eq ue st
+sidebar_label: Request
 ---
 
 # Request API Reference

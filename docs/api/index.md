@@ -1,8 +1,8 @@
 ---
-title: i nd ex
-description: SiroPHP i nd ex reference
+title: API Reference
+description: SiroPHP API Reference reference
 sidebar_position: 0
-sidebar_label: Overview
+sidebar_label: API Reference
 ---
 
 # API Reference

@@ -1,8 +1,8 @@
 ---
-title: D AT AB AS E
-description: SiroPHP D AT AB AS E reference
+title: Database
+description: SiroPHP Database reference
 sidebar_position: 4
-sidebar_label: D AT AB AS E
+sidebar_label: Database
 ---
 
 # Database Guide

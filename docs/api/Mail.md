@@ -1,8 +1,8 @@
 ---
-title: M ai l
-description: SiroPHP M ai l reference
+title: Mail
+description: SiroPHP Mail reference
 sidebar_position: 15
-sidebar_label: M ai l
+sidebar_label: Mail
 ---
 
 # Mail API Reference

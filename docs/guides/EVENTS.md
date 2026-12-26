@@ -1,8 +1,8 @@
 ---
-title: E VE NT S
-description: SiroPHP E VE NT S reference
+title: Events
+description: SiroPHP Events reference
 sidebar_position: 6
-sidebar_label: E VE NT S
+sidebar_label: Events
 ---
 
 # Event System Guide

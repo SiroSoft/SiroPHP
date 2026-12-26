@@ -1,8 +1,8 @@
 ---
-title: D eb ug
-description: SiroPHP D eb ug reference
+title: Debug
+description: SiroPHP Debug reference
 sidebar_position: 6
-sidebar_label: D eb ug
+sidebar_label: Debug
 ---
 
 # Debug API Reference

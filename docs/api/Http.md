@@ -1,8 +1,8 @@
 ---
-title: H tt p
-description: SiroPHP H tt p reference
+title: Http
+description: SiroPHP Http reference
 sidebar_position: 12
-sidebar_label: H tt p
+sidebar_label: Http
 ---
 
 # Http API Reference

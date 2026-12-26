@@ -1,8 +1,8 @@
 ---
-title: A UT HE NT IC AT IO N
-description: SiroPHP A UT HE NT IC AT IO N reference
+title: Authentication
+description: SiroPHP Authentication reference
 sidebar_position: 2
-sidebar_label: A UT HE NT IC AT IO N
+sidebar_label: Authentication
 ---
 
 # Authentication Guide

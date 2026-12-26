@@ -1,8 +1,8 @@
 ---
-title: V AL ID AT IO N
-description: SiroPHP V AL ID AT IO N reference
+title: Validation
+description: SiroPHP Validation reference
 sidebar_position: 13
-sidebar_label: V AL ID AT IO N
+sidebar_label: Validation
 ---
 
 # Validation Guide

@@ -1,8 +1,8 @@
 ---
-title: U rl
-description: SiroPHP U rl reference
+title: URL
+description: SiroPHP URL reference
 sidebar_position: 33
-sidebar_label: U rl
+sidebar_label: URL
 ---
 
 # URL API Reference

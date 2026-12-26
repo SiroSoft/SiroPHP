@@ -1,8 +1,8 @@
 ---
-title: D EP LO YM EN T
-description: SiroPHP D EP LO YM EN T reference
+title: Deployment
+description: SiroPHP Deployment reference
 sidebar_position: 5
-sidebar_label: D EP LO YM EN T
+sidebar_label: Deployment
 ---
 
 # SiroPHP Deployment Guide

@@ -1,8 +1,8 @@
 ---
-title: R EF ER EN CE
-description: SiroPHP R EF ER EN CE reference
+title: Reference
+description: SiroPHP Reference reference
 sidebar_position: 5
-sidebar_label: R EF ER EN CE
+sidebar_label: Reference
 ---
 
 # SiroPHP Reference Documentation

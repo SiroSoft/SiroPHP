@@ -1,8 +1,8 @@
 ---
-title: H as h
-description: SiroPHP H as h reference
+title: Hash
+description: SiroPHP Hash reference
 sidebar_position: 10
-sidebar_label: H as h
+sidebar_label: Hash
 ---
 
 # Hash API Reference

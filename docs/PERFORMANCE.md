@@ -1,8 +1,8 @@
 ---
-title: P ER FO RM AN CE
-description: SiroPHP P ER FO RM AN CE reference
+title: Performance
+description: SiroPHP Performance reference
 sidebar_position: 4
-sidebar_label: P ER FO RM AN CE
+sidebar_label: Performance
 ---
 
 # Performance Optimization Guide

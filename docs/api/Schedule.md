@@ -1,8 +1,8 @@
 ---
-title: S ch ed ul e
-description: SiroPHP S ch ed ul e reference
+title: Schedule
+description: SiroPHP Schedule reference
 sidebar_position: 26
-sidebar_label: S ch ed ul e
+sidebar_label: Schedule
 ---
 
 # Schedule API Reference

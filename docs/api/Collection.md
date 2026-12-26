@@ -1,8 +1,8 @@
 ---
-title: C ol le ct io n
-description: SiroPHP C ol le ct io n reference
+title: Collection
+description: SiroPHP Collection reference
 sidebar_position: 2
-sidebar_label: C ol le ct io n
+sidebar_label: Collection
 ---
 
 # Collection API Reference

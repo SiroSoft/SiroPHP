@@ -1,8 +1,8 @@
 ---
-title: E nc ry pt io n
-description: SiroPHP E nc ry pt io n reference
+title: Encryption
+description: SiroPHP Encryption reference
 sidebar_position: 7
-sidebar_label: E nc ry pt io n
+sidebar_label: Encryption
 ---
 
 # Encryption API Reference

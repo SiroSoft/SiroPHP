@@ -1,8 +1,8 @@
 ---
-title: P ag in at io n
-description: SiroPHP P ag in at io n reference
+title: Pagination
+description: SiroPHP Pagination reference
 sidebar_position: 20
-sidebar_label: P ag in at io n
+sidebar_label: Pagination
 ---
 
 # Pagination Reference

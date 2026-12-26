@@ -1,8 +1,8 @@
 ---
-title: T ES TI NG
-description: SiroPHP T ES TI NG reference
+title: Testing
+description: SiroPHP Testing reference
 sidebar_position: 12
-sidebar_label: T ES TI NG
+sidebar_label: Testing
 ---
 
 # Testing Guide

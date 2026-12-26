@@ -1,8 +1,8 @@
 ---
-title: C AC HI NG
-description: SiroPHP C AC HI NG reference
+title: Caching
+description: SiroPHP Caching reference
 sidebar_position: 3
-sidebar_label: C AC HI NG
+sidebar_label: Caching
 ---
 
 # Caching Guide

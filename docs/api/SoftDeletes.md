@@ -1,8 +1,8 @@
 ---
-title: S of tD el et es
-description: SiroPHP S of tD el et es reference
+title: SoftDeletes
+description: SiroPHP SoftDeletes reference
 sidebar_position: 28
-sidebar_label: S of tD el et es
+sidebar_label: SoftDeletes
 ---
 
 # SoftDeletes Reference

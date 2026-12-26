@@ -1,8 +1,8 @@
 ---
-title: R es ou rc e
-description: SiroPHP R es ou rc e reference
+title: Resource
+description: SiroPHP Resource reference
 sidebar_position: 23
-sidebar_label: R es ou rc e
+sidebar_label: Resource
 ---
 
 # Resource API Reference
