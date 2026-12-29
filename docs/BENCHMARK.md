@@ -7,11 +7,46 @@ sidebar_label: Benchmark
 
 # Performance Benchmarks
 
-**SiroPHP**: 864K ops/sec (avg) | ~1ms cold boot (Linux) | ~2KB memory per request
+**Measured HTTP throughput: 81.2 req/s, #4 of 6 PHP frameworks** in the
+December 2026 small-hosting benchmark (1 CPU, feature workload: CRUD/auth).
+Vendor footprint in that run: **1 package, 6.1 MiB**; peak RSS 126.1 MiB
+(second-lowest of the six). We do not claim top 3 — Slim, Symfony and
+API Platform measured faster in this run; SiroPHP measured ahead of
+Yii 3 and Laravel.
+
+> Earlier revisions of this page quoted an averaged in-process ops/sec
+> headline. That was not HTTP throughput and has been removed so this
+> page matches the measured benchmark below and the project README.
 
 ---
 
-## How to Run
+## Measured comparison (small hosting, December 2026)
+
+Same host, 1 CPU per stack, mixed workload (CRUD/auth), `php -S` server.
+Full method and raw logs:
+[siro-core/BENCHMARK.md](https://github.com/SiroSoft/siro-core/blob/main/BENCHMARK.md).
+
+| Framework | req/s | Notes |
+|---|---:|---|
+| Slim 4 | 92.0 | minimal micro-framework |
+| Symfony 7 (API mode) | 84.9 | |
+| API Platform 4 | 84.4 | without ApiResource/Doctrine in this run |
+| **SiroPHP** | **81.2** | **2nd-lowest RAM (126.1 MiB RSS); vendor = 1 package, 6.1 MiB — only Slim is lighter** |
+| Yii 3 | 74.0 | |
+| Laravel 12 | 58.4 | |
+
+Caveats, because you should not trust a benchmark without them: `php -S`
+server, host not perfectly quiet, one machine. Treat absolutes as
+same-session comparisons, not production capacity. Reproduce it with the
+harness in siro-core and tell us where we are wrong.
+
+---
+
+## In-process microbenchmarks (not HTTP throughput)
+
+These measure individual operations inside one PHP process. They are
+useful for spotting regressions in hot paths; they are **not** request
+throughput and must not be averaged into an "ops/sec" headline.
 
 ```bash
 # Run from project root
@@ -25,9 +60,7 @@ php benchmark.php --quick
 php benchmark.php --json
 ```
 
----
-
-## Latest Results (PHP 8.2.30, Linux, OPcache)
+### Latest results (PHP 8.2.30, Linux, OPcache)
 
 | Benchmark | Avg (ms) | Ops/sec |
 |-----------|:--------:|:-------:|
@@ -40,12 +73,8 @@ php benchmark.php --json
 | Cold boot (Linux, OPcache) | **~1ms** | — |
 | Cold boot (Linux, no OPcache) | **~3ms** | — |
 | Cold boot (Windows, no OPcache) | **~8ms** | — |
-| Memory per request | **~2KB** | — |
 
-> "3.1M JSON/sec" is a synthetic micro-benchmark for `Response::success()` construction only,
-> not a real HTTP request throughput. Real-world throughput is ~864K ops/sec average.
-
-### Routing Performance
+### Routing performance
 
 | Benchmark | Avg (ms) | Ops/sec |
 |-----------|:--------:|:-------:|
@@ -57,15 +86,9 @@ php benchmark.php --json
 
 ---
 
-## Comparison
+## Notes
 
-| Metric | SiroPHP | Laravel | Fastify | Gin |
-|--------|:-------:|:-------:|:-------:|:---:|
-| Boot time (cold) | **~1ms** | ~60ms | ~5ms | **~0.3ms** |
-| Boot time (warm) | **~0.3ms** | ~30ms | ~3ms | **~0.3ms** |
-| Memory per request | **~2KB** | ~20MB | ~10MB | ~2MB |
-| Avg ops/sec | **864K** | ~50K | ~120K | ~500K |
-| Dependencies | **0** | 60+ | 15+ | 1 |
-
-> Laravel comparison is framework overhead only, not application-level throughput.
-> With real business logic (DB queries, validation, auth), the gap narrows.
+- Runtime dependencies: **1** (`sirosoft/core`), per the measured vendor
+  footprint above — not zero.
+- With real business logic (DB queries, validation, auth), framework
+  overhead is only part of request time and gaps between frameworks narrow.
