@@ -367,13 +367,13 @@ A: Use trace IDs, slow request logs, health check endpoint, external monitoring 
 2. **Check GitHub Issues** - Someone may have asked before
 3. **Ask in Discussions** - Community can help
 4. **Open Issue** - For bugs or feature requests
-5. **Email Support** - support@sirosoft.com (for urgent matters)
+5. **Email Support** - founder@sirophp.com (for urgent matters)
 
 ### Response Times
 - GitHub Issues: Within 48 hours
 - Discussions: Within 3 days
 - Email: Within 1 week
-- Security issues: Within 48 hours (security@sirosoft.com)
+- Security issues: Within 48 hours (founder@sirophp.com)
 
 ---
 

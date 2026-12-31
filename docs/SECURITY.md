@@ -585,7 +585,7 @@ If you discover a security vulnerability, please report it responsibly:
 **Preferred:** GitHub private vulnerability reporting on this repository
 (Security tab → "Report a vulnerability")
 
-**Email:** info@sirophp.com with subject `[security] <short summary>`
+**Email:** founder@sirophp.com with subject `[security] <short summary>`
 
 **Response Time:** Acknowledgement within 3 business days
 
