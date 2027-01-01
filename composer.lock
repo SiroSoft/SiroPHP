@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f13141a998905e4202f7243619e21198",
+    "content-hash": "502c08b7c04fdb7bb4e4f82c62ace0e3",
     "packages": [
         {
             "name": "sirosoft/core",

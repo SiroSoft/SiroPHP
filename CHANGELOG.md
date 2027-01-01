@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Security
+- **Safer `.env` defaults + core floor:** `APP_TRUSTED_PROXIES` in `.env.example` and the staging/production examples trusted all private ranges (`10.0.0.0/8,172.16.0.0/12,192.168.0.0/16`); now that core honours CIDR entries, that default would let any LAN/Docker peer spoof client IPs via `X-Forwarded-For`. Defaults narrowed to `127.0.0.1,::1` with guidance to add the real proxy CIDR explicitly. `sirosoft/core` requirement raised `^1.6.4` → `^1.6.7` so a fresh install cannot resolve a pre-Ahmad-fix core (1.6.4–1.6.6).
 - **F1 — arbitrary file deletion via post `cover_image` (fixed):** `POST`/`PUT /api/posts` persisted a raw `cover_image` string and post deletion unlinked it through unbooted core Storage (CWD-relative), allowing deletion of `.env`, `storage/app/database.sqlite` or `public/index.php`. `cover_image` now only accepts an already-uploaded file under `/storage/posts/` (422 otherwise, including external URLs); post delete/update only unlink whitelisted uploads under `storage/public/posts`, poisoned legacy rows delete the row only (204, never 500). Product `cover_image` and user `avatar` accept an https URL or a whitelisted `/storage/` upload only. Entrypoints define `SIRO_BASE_PATH`; `.env.example` sets `STORAGE_PATH=storage/app/uploads`, separate from the SQLite database. Regression matrix: `PostCoverSecurityF1Test`.
 
 ## v1.2.3 (2026-12-24)

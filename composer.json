@@ -27,7 +27,7 @@
     "prefer-stable": true,
     "require": {
         "php": ">=8.4.1",
-        "sirosoft/core": "^1.6.4",
+        "sirosoft/core": "^1.6.7",
         "ext-pdo": "*",
         "ext-json": "*",
         "ext-mbstring": "*"
