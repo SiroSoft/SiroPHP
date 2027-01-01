@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "502c08b7c04fdb7bb4e4f82c62ace0e3",
+    "content-hash": "a069540bffaede0b6d8d5fa7dd7059dd",
     "packages": [
         {
             "name": "sirosoft/core",
-            "version": "v1.6.7",
+            "version": "v1.6.8",
             "source": {
                 "type": "git",
                 "url": "https://github.com/SiroSoft/siro-core.git",
-                "reference": "70998b1622859951577aa63a69749788d58dee0a"
+                "reference": "0df0da5d9193c68130f821d19cd322ea88337bae"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/SiroSoft/siro-core/zipball/70998b1622859951577aa63a69749788d58dee0a",
-                "reference": "70998b1622859951577aa63a69749788d58dee0a",
+                "url": "https://api.github.com/repos/SiroSoft/siro-core/zipball/0df0da5d9193c68130f821d19cd322ea88337bae",
+                "reference": "0df0da5d9193c68130f821d19cd322ea88337bae",
                 "shasum": ""
             },
             "require": {
@@ -71,10 +71,12 @@
                 "rest-api"
             ],
             "support": {
+                "email": "founder@sirophp.com",
                 "issues": "https://github.com/SiroSoft/siro-core/issues",
                 "source": "https://github.com/SiroSoft/siro-core"
             },
-            "time": "2026-12-24T08:43:33+00:00"
+            "time": "2027-01-01T10:39:11+00:00",
+            "published-time": "2027-01-01T11:06:27+00:00"
         }
     ],
     "packages-dev": [
@@ -2019,5 +2021,5 @@
         "ext-mbstring": "*"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }
