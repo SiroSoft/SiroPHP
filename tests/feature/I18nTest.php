@@ -54,8 +54,12 @@ final class I18nTest extends TestCase
         $res = $this->get('/api/profile?locale=en', $this->authHeaders);
         $res->assertOk();
         $body = $res->json();
-        $this->assertArrayHasKey('available_locales', $body['data'] ?? []);
-        $this->assertContains('en', $body['data']['available_locales'] ?? []);
-        $this->assertContains('vi', $body['data']['available_locales'] ?? []);
+        $data = $body['data'] ?? [];
+        $this->assertIsArray($data);
+        $this->assertArrayHasKey('available_locales', $data);
+        $locales = $data['available_locales'] ?? [];
+        $this->assertIsArray($locales);
+        $this->assertContains('en', $locales);
+        $this->assertContains('vi', $locales);
     }
 }

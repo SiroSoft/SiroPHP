@@ -47,7 +47,9 @@ final class HealthTest extends TestCase
         $body = $this->get('/health/live')->json();
         $this->assertTrue($body['success'] ?? false);
         $this->assertSame('alive', $body['data']['status'] ?? null);
-        $this->assertArrayNotHasKey('database', $body['data'] ?? []);
+        $data = $body['data'] ?? [];
+        $this->assertIsArray($data);
+        $this->assertArrayNotHasKey('database', $data);
     }
 
     public function testReadinessIsNotPublic(): void
